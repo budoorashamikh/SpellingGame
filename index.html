@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إتقان المفردات - لعبة إكمال الكلمات الإنجليزية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* الهوية البصرية الأساسية والخطوط */
+    :root {
+      --bg-alpine: #F0E7DA;
+      --color-cherry: #74070E;
+      --color-butter: #FFEDA8;
+      --color-indigo: #B0A6DF;
+      --color-dill: #4E6813;
+      --text-black: #000000;
+    }
+
+    * {
+      font-family: 'Calibri', 'Segoe UI', Tahoma, sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-alpine);
+      color: var(--text-black);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* وضوح التركيز لريموت التلفزيون ولوحة المفاتيح */
+    button:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 4px solid var(--color-cherry);
+      outline-offset: 3px;
+      transform: scale(1.03);
+    }
+
+    /* خلفية النجوم والشهب الهادئة */
+    .cosmos-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    @keyframes twinkleSlow {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.08); }
+    }
+
+    @keyframes shootingDrift {
+      0% { transform: translate(0, 0); opacity: 0.15; }
+      50% { transform: translate(-18px, 12px); opacity: 0.4; }
+      100% { transform: translate(0, 0); opacity: 0.15; }
+    }
+
+    .star-twinkle {
+      animation: twinkleSlow 6s ease-in-out infinite;
+    }
+
+    .meteor-drift {
+      animation: shootingDrift 9s ease-in-out infinite;
+    }
+
+    /* حركات التفاعل */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .animate-shake {
+      animation: gentleShake 0.38s ease-in-out;
+    }
+
+    /* تنسيق بطاقات الألوان من اللوحة المعتمدة */
+    .bg-alpine { background-color: #F0E7DA; }
+    .bg-butter { background-color: #FFEDA8; }
+    .bg-indigo-soft { background-color: #B0A6DF; }
+    .bg-dill { background-color: #4E6813; }
+    .bg-cherry { background-color: #74070E; }
+
+    .border-cherry { border-color: #74070E; }
+    .border-dill { border-color: #4E6813; }
+    .border-indigo-soft { border-color: #B0A6DF; }
+    .border-butter { border-color: #FFEDA8; }
+
+    .btn-primary {
+      background-color: #B0A6DF;
+      color: #000000;
+      border: 2px solid #000000;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #9e92d6;
+      transform: translateY(-1px);
+    }
+
+    .btn-butter {
+      background-color: #FFEDA8;
+      color: #000000;
+      border: 2px solid #000000;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-butter:hover:not(:disabled) {
+      background-color: #f7df86;
+      transform: translateY(-1px);
+    }
+
+    .btn-dill-outline {
+      background-color: #F0E7DA;
+      color: #000000;
+      border: 2px solid #4E6813;
+      transition: all 0.15s ease;
+    }
+    .btn-dill-outline:hover:not(:disabled) {
+      background-color: #4E6813;
+      color: #F0E7DA;
+    }
+
+    .btn-cherry-outline {
+      background-color: #F0E7DA;
+      color: #000000;
+      border: 2px solid #74070E;
+      transition: all 0.15s ease;
+    }
+    .btn-cherry-outline:hover:not(:disabled) {
+      background-color: #74070E;
+      color: #F0E7DA;
+    }
+
+    /* خانات الحروف الإنجليزية */
+    .letter-slot {
+      min-width: 46px;
+      height: 56px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      font-weight: 700;
+      border: 2.5px solid #000000;
+      background-color: #FFFFFF;
+      color: #000000;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    @media (min-width: 768px) {
+      .letter-slot {
+        min-width: 56px;
+        height: 64px;
+        font-size: 1.95rem;
+      }
+    }
+
+    .letter-slot-missing {
+      background-color: #FFEDA8;
+      border: 2.5px dashed #74070E;
+      cursor: pointer;
+    }
+
+    .letter-slot-active {
+      background-color: #B0A6DF;
+      border: 3px solid #74070E;
+      box-shadow: 0 0 0 3px rgba(116, 7, 14, 0.22);
+    }
+
+    .letter-slot-solved {
+      background-color: rgba(78, 104, 19, 0.22);
+      border: 2.5px solid #4E6813;
+    }
+
+    .letter-slot-revealed {
+      background-color: rgba(116, 7, 14, 0.14);
+      border: 2.5px solid #74070E;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#B0A6DF] selection:text-black">
+
+  <!-- خلفية هندسية للنجوم والشهب -->
+  <div class="cosmos-bg" aria-hidden="true">
+    <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <!-- خطوط كوكبية خفيفة -->
+      <g stroke="#B0A6DF" stroke-width="1.2" opacity="0.35" fill="none">
+        <polyline points="120,140 210,190 290,130 370,210" />
+        <polyline points="1080,680 1180,620 1270,690 1350,610" />
+        <circle cx="210" cy="190" r="3" fill="#B0A6DF" />
+        <circle cx="290" cy="130" r="3" fill="#B0A6DF" />
+        <circle cx="1180" cy="620" r="3" fill="#B0A6DF" />
+      </g>
+
+      <!-- نجوم رباعية هادئة -->
+      <g class="star-twinkle" fill="#B0A6DF">
+        <path d="M160 90 L164 102 L176 106 L164 110 L160 122 L156 110 L144 106 L156 102 Z" />
+        <path d="M1260 140 L1265 155 L1280 160 L1265 165 L1260 180 L1255 165 L1240 160 L1255 155 Z" />
+        <path d="M95 720 L99 732 L111 736 L99 740 L95 752 L91 740 L79 736 L91 732 Z" />
+        <path d="M1320 790 L1324 801 L1335 805 L1324 809 L1320 820 L1316 809 L1305 805 L1316 801 Z" />
+      </g>
+
+      <g class="star-twinkle" fill="#4E6813" opacity="0.28">
+        <path d="M720 65 L723 74 L732 77 L723 80 L720 89 L717 80 L708 77 L717 74 Z" />
+        <path d="M440 810 L443 819 L452 822 L443 825 L440 834 L437 825 L428 822 L437 819 Z" />
+        <path d="M980 110 L983 118 L991 121 L983 124 L980 132 L977 124 L969 121 L977 118 Z" />
+      </g>
+
+      <!-- شهب هندسية ناعمة -->
+      <g class="meteor-drift" opacity="0.32">
+        <line x1="1150" y1="80" x2="1050" y2="145" stroke="#74070E" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="1050" cy="145" r="3.5" fill="#74070E" />
+
+        <line x1="340" y1="670" x2="250" y2="730" stroke="#4E6813" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="250" cy="730" r="3.5" fill="#4E6813" />
+      </g>
+
+      <!-- دوائر نجمية دقيقة -->
+      <g fill="#74070E" opacity="0.22">
+        <circle cx="520" cy="120" r="2.5" />
+        <circle cx="890" cy="780" r="3" />
+        <circle cx="65" cy="430" r="2.5" />
+        <circle cx="1375" cy="410" r="3" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- الحاوية الرئيسية للتطبيق -->
+  <div id="app" class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي أثناء اللعب -->
+    <header id="gameTopBar" class="hidden w-full bg-[#FFEDA8] border-b-2 border-black px-3 py-3 sm:px-6 shadow-sm">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <!-- أزرار التحكم الأساسية -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <button id="btnNavHome" type="button" class="btn-primary rounded-xl px-4 py-2.5 text-base sm:text-lg font-bold min-h-[48px] flex items-center gap-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+            </svg>
+            <span>القائمة الرئيسية</span>
+          </button>
+
+          <button id="btnNavRestart" type="button" class="btn-dill-outline rounded-xl px-4 py-2.5 text-base sm:text-lg font-bold min-h-[48px] flex items-center gap-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <polyline points="3 3 3 8 8 8" />
+            </svg>
+            <span>إعادة اللعبة</span>
+          </button>
+
+          <button id="btnNavExit" type="button" class="btn-cherry-outline rounded-xl px-4 py-2.5 text-base sm:text-lg font-bold min-h-[48px] flex items-center gap-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>خروج</span>
+          </button>
+        </div>
+
+        <!-- مؤشرات المستوى والتصنيف والوقت -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <span id="badgeLevel" class="bg-[#B0A6DF] border-2 border-black rounded-xl px-3.5 py-2 text-base sm:text-lg font-bold">
+            سهل
+          </span>
+          <span id="badgeCategory" class="bg-[#F0E7DA] border-2 border-black rounded-xl px-3.5 py-2 text-base sm:text-lg font-bold">
+            تصنيف متنوع
+          </span>
+          <span id="badgeProgress" class="bg-[#F0E7DA] border-2 border-black rounded-xl px-3.5 py-2 text-base sm:text-lg font-bold">
+            السؤال 1 من 50
+          </span>
+          <div id="timerBox" class="hidden bg-[#F0E7DA] border-2 border-[#74070E] rounded-xl px-4 py-2 text-base sm:text-lg font-bold flex items-center gap-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#74070E" stroke-width="2.2">
+              <circle cx="12" cy="13" r="8" />
+              <polyline points="12 9 12 13 15 15" />
+              <line x1="9" y1="2" x2="15" y2="2" />
+            </svg>
+            <span id="timerDisplay" dir="ltr">01:30</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- المحتوى المتغير للشاشات -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-3 py-5 sm:px-6 sm:py-8 flex flex-col justify-center">
+
+      <!-- 1. الشاشة الرئيسية (الواجهة الرئيسية) -->
+      <section id="screenHome" class="w-full space-y-6">
+        <div class="bg-[#FFEDA8] border-2 border-black rounded-3xl p-6 sm:p-8 shadow-sm text-center space-y-3">
+          <div class="inline-flex items-center gap-2 bg-[#B0A6DF] border-2 border-black rounded-full px-4 py-1.5 text-sm sm:text-base font-bold">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#000000">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+            </svg>
+            <span>منصة تعلم المفردات الإنجليزية والعربية</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+            لعبة إكمال الكلمات الإنجليزية وتخمين معانيها
+          </h1>
+          <p class="text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed">
+            أكملي الحروف الناقصة في الكلمة الإنجليزية بالاستعانة بنوعها وتعريفها، ثم استمعي لنطقها وخمني معناها العربي الدقيق مع بيان نوعها وتعريفها.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- بطاقة الوضع الافتراضي (البدء السريع) -->
+          <div class="lg:col-span-5 bg-[#B0A6DF] border-2 border-black rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-2xl sm:text-3xl font-bold">الوضع الافتراضي السريع</h2>
+                <span class="bg-[#FFEDA8] border-2 border-black rounded-xl px-3 py-1 text-sm font-bold">موصى به</span>
+              </div>
+              <p class="text-base sm:text-lg leading-relaxed">
+                ابدئي مباشرة برحلة متدرجة تجمع كل التخصصات وتنتقل بك تلقائياً عبر المستويات الثلاثة (50 سؤالاً في كل مستوى):
+              </p>
+              <ul class="space-y-2.5 text-base sm:text-lg bg-[#F0E7DA] border-2 border-black rounded-2xl p-4">
+                <li class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#4E6813] inline-block"></span>
+                  <span><strong>سهل:</strong> 50 سؤالاً (دقيقة ونصف لكل سؤال)</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#4E6813] inline-block"></span>
+                  <span><strong>متوسط:</strong> 50 سؤالاً (دقيقة ونصف لكل سؤال)</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#74070E] inline-block"></span>
+                  <span><strong>صعب:</strong> 50 سؤالاً (دقيقتان لكل سؤال)</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-black inline-block"></span>
+                  <span><strong>التصنيفات:</strong> متنوعة وعشوائية من جميع المجالات</span>
+                </li>
+              </ul>
+            </div>
+
+            <button id="btnStartDefault" type="button" class="mt-6 w-full btn-butter rounded-2xl py-4 px-6 text-xl sm:text-2xl font-bold min-h-[58px] shadow-sm">
+              ابدئي بالوضع الافتراضي
+            </button>
+          </div>
+
+          <!-- بطاقة تخصيص اللعبة -->
+          <div class="lg:col-span-7 bg-[#F0E7DA] border-2 border-black rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+            <div class="space-y-5">
+              <div class="flex items-center justify-between border-b-2 border-black pb-3">
+                <h2 class="text-2xl sm:text-3xl font-bold">تخصيص إعدادات اللعبة</h2>
+                <span class="text-sm sm:text-base font-bold bg-[#FFEDA8] border border-black rounded-xl px-3 py-1">اختيار حر</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- اختيار المستوى -->
+                <div class="space-y-1.5">
+                  <label for="selectLevelMode" class="block text-lg font-bold">المستوى المطلوب:</label>
+                  <select id="selectLevelMode" class="w-full bg-white border-2 border-black rounded-xl px-4 py-3 text-base sm:text-lg font-bold min-h-[52px]">
+                    <option value="progression">تدرج كامل</option>
+                    <option value="1">سهل</option>
+                    <option value="2">متوسط</option>
+                    <option value="3">صعب</option>
+                  </select>
+                </div>
+
+                <!-- اختيار المؤقت -->
+                <div class="space-y-1.5">
+                  <label for="selectTimer" class="block text-lg font-bold">مؤقت السؤال:</label>
+                  <select id="selectTimer" class="w-full bg-white border-2 border-black rounded-xl px-4 py-3 text-base sm:text-lg font-bold min-h-[52px]">
+                    <option value="0">بدون مؤقت</option>
+                    <option value="90" selected>دقيقة ونصف</option>
+                    <option value="120">دقيقتان</option>
+                    <option value="60">دقيقة واحدة</option>
+                  </select>
+                </div>
+
+                <!-- اختيار التصنيف -->
+                <div class="space-y-1.5">
+                  <label for="selectCategory" class="block text-lg font-bold">التصنيف المعرفي:</label>
+                  <select id="selectCategory" class="w-full bg-white border-2 border-black rounded-xl px-4 py-3 text-base sm:text-lg font-bold min-h-[52px]">
+                    <option value="all">جميع التصنيفات</option>
+                    <option value="الحياة اليومية والمنزل">الحياة اليومية والمنزل</option>
+                    <option value="الطعام والطبخ">الطعام والطبخ</option>
+                    <option value="الرياضة واللياقة">الرياضة واللياقة</option>
+                    <option value="السفر والمواصلات">السفر والمواصلات</option>
+                    <option value="العمل والمهن">العمل والمهن</option>
+                    <option value="التقنية والعلوم">التقنية والعلوم</option>
+                    <option value="الطبيعة والبيئة">الطبيعة والبيئة</option>
+                    <option value="المشاعر والصفات">المشاعر والصفات</option>
+                    <option value="الفنون والثقافة">الفنون والثقافة</option>
+                    <option value="التعليم واللغة">التعليم واللغة</option>
+                  </select>
+                </div>
+
+                <!-- اختيار درجة الصعوبة اللغوية -->
+                <div class="space-y-1.5">
+                  <label for="selectTier" class="block text-lg font-bold">مستوى المفردات:</label>
+                  <select id="selectTier" class="w-full bg-white border-2 border-black rounded-xl px-4 py-3 text-base sm:text-lg font-bold min-h-[52px]">
+                    <option value="all">الكل</option>
+                    <option value="intermediate">متوسط</option>
+                    <option value="advanced">متقدم</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- عدد الأسئلة في كل مستوى -->
+              <div class="space-y-2">
+                <span class="block text-lg font-bold">عدد الأسئلة في كل مستوى:</span>
+                <div id="questionCountOptions" class="grid grid-cols-2 sm:grid-cols-4 gap-3" role="radiogroup" aria-label="عدد الأسئلة في كل مستوى">
+                  <button type="button" data-count="50" class="count-choice-btn bg-[#B0A6DF] border-2 border-black rounded-xl py-3 px-4 text-lg sm:text-xl font-bold min-h-[52px] transition">
+                    50 سؤالاً
+                  </button>
+                  <button type="button" data-count="150" class="count-choice-btn bg-white hover:bg-[#FFEDA8] border-2 border-black rounded-xl py-3 px-4 text-lg sm:text-xl font-bold min-h-[52px] transition">
+                    150 سؤالاً
+                  </button>
+                  <button type="button" data-count="300" class="count-choice-btn bg-white hover:bg-[#FFEDA8] border-2 border-black rounded-xl py-3 px-4 text-lg sm:text-xl font-bold min-h-[52px] transition">
+                    300 سؤال
+                  </button>
+                  <button type="button" data-count="600" class="count-choice-btn bg-white hover:bg-[#FFEDA8] border-2 border-black rounded-xl py-3 px-4 text-lg sm:text-xl font-bold min-h-[52px] transition">
+                    600 سؤال
+                  </button>
+                </div>
+                <input type="hidden" id="selectedCountInput" value="50" />
+              </div>
+            </div>
+
+            <button id="btnStartCustom" type="button" class="mt-6 w-full btn-primary rounded-2xl py-4 px-6 text-xl sm:text-2xl font-bold min-h-[58px] shadow-sm">
+              ابدئي اللعبة بالإعدادات المخصصة
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. شاشة اللعب والأسئلة -->
+      <section id="screenGame" class="hidden w-full">
+        <div class="flex items-stretch gap-2 sm:gap-4">
+
+          <!-- السهم الأيمن للتنقل للسؤال السابق -->
+          <div class="flex items-center">
+            <button id="btnPrevQuestion" type="button" aria-label="السؤال السابق" class="btn-butter rounded-2xl p-3 sm:p-4 min-h-[72px] sm:min-h-[96px] flex flex-col items-center justify-center gap-1 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+              <span class="text-xs sm:text-sm font-bold">السابق</span>
+            </button>
+          </div>
+
+          <!-- بطاقة السؤال المركزية -->
+          <div class="flex-1 bg-white/90 border-2 border-black rounded-3xl p-4 sm:p-7 shadow-sm space-y-6">
+
+            <!-- تنبيه انتهاء الوقت للسؤال الحالي -->
+            <div id="timeUpBanner" class="hidden bg-[#FFEDA8] border-2 border-[#74070E] rounded-2xl p-4 text-center space-y-1">
+              <p class="text-lg sm:text-xl font-bold">انتهى الوقت المحدد لهذا السؤال، وتم إظهار الإجابة الصحيحة للمراجعة.</p>
+              <p class="text-base">يمكنك الانتقال للسؤال التالي وسيبدأ المؤقت من جديد.</p>
+            </div>
+
+            <!-- القسم العلوي: الكلمة الناقصة + زر المساعدة + زر النطق + التعريف الإنجليزي -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+              <!-- جهة الكلمة وخيارات الحروف -->
+              <div class="lg:col-span-7 space-y-5">
+                <div class="bg-[#F0E7DA] border-2 border-black rounded-2xl p-4 sm:p-5 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-base sm:text-lg font-bold">أكملي الحروف الناقصة:</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <!-- زر المساعدة -->
+                      <button id="btnHelp" type="button" class="btn-butter rounded-xl px-4 py-2 text-base font-bold min-h-[48px] flex items-center gap-2">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                          <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
+                        <span>مساعدة</span>
+                      </button>
+
+                      <!-- زر النطق (يظهر بعد إكمال الكلمة) -->
+                      <button id="btnSpeak" type="button" class="hidden btn-dill-outline rounded-xl px-4 py-2 text-base font-bold min-h-[48px] flex items-center gap-2">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                        </svg>
+                        <span>استمعي للنطق</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- رسالة دعم الصوت إن لم يكن متاحاً -->
+                  <p id="speechNotice" class="hidden text-sm font-bold bg-[#FFEDA8] border border-[#74070E] rounded-xl px-3 py-2">
+                    النطق الصوتي التلقائي غير مدعوم على هذا المتصفح أو الجهاز.
+                  </p>
+
+                  <!-- خانات حروف الكلمة -->
+                  <div id="wordSlotsContainer" dir="ltr" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 py-2">
+                    <!-- تُولد ديناميكياً -->
+                  </div>
+
+                  <!-- صندوق خيارات المساعدة (3 أو 4 حروف) -->
+                  <div id="helpBox" class="hidden bg-[#FFEDA8] border-2 border-black rounded-2xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-base font-bold">خيارات المساعدة للحرف الناقص المحدد:</span>
+                      <button id="btnCloseHelp" type="button" class="text-sm font-bold underline px-2 py-1">إغلاق</button>
+                    </div>
+                    <div id="helpLettersContainer" dir="ltr" class="flex flex-wrap items-center justify-center gap-3">
+                      <!-- 3 أو 4 حروف -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- لوحة أزرار الحروف للضغط (بدون كتابة) -->
+                <div id="letterChoicesSection" class="bg-[#F0E7DA] border-2 border-black rounded-2xl p-4 sm:p-5 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-base sm:text-lg font-bold">اختاري الحرف المناسب بالضغط:</span>
+                    <span id="spellingFeedback" class="text-base font-bold"></span>
+                  </div>
+                  <div id="letterChoicesContainer" dir="ltr" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                    <!-- أزرار الحروف -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- جهة التعريف الإنجليزي ونوع الكلمة -->
+              <div class="lg:col-span-5 space-y-4">
+                <div class="bg-[#FFEDA8] border-2 border-black rounded-2xl p-5 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-2.5">
+                    <span class="text-base sm:text-lg font-bold">التعريف ونوع الكلمة</span>
+                    <span id="wordPosEn" dir="ltr" class="bg-[#B0A6DF] border-2 border-black rounded-xl px-3 py-1 text-base font-bold">
+                      Noun
+                    </span>
+                  </div>
+                  <p id="wordDefEn" dir="ltr" class="text-lg sm:text-xl leading-relaxed font-normal text-left">
+                    Definition appears here.
+                  </p>
+                </div>
+
+                <!-- بطاقة تخمين المعنى العربي (تظهر بعد إكمال الحروف) -->
+                <div id="meaningSection" class="hidden bg-[#B0A6DF]/35 border-2 border-black rounded-2xl p-5 space-y-4">
+                  <div class="space-y-1">
+                    <h3 class="text-xl sm:text-2xl font-bold">خمني معنى الكلمة</h3>
+                    <p id="meaningFeedback" class="text-base font-bold min-h-[24px]"></p>
+                  </div>
+
+                  <div id="meaningChoicesContainer" class="space-y-2.5">
+                    <!-- 3 خيارات عربية -->
+                  </div>
+
+                  <!-- بطاقة التوضيح العربي الكامل بعد اختيار المعنى الصحيح -->
+                  <div id="arabicExplanationBox" class="hidden bg-[#F0E7DA] border-2 border-[#4E6813] rounded-2xl p-4 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black pb-2">
+                      <span class="text-lg font-bold">البطاقة التعليمية العربية</span>
+                      <span id="wordPosAr" class="bg-[#4E6813] text-[#F0E7DA] rounded-xl px-3 py-1 text-base font-bold">
+                        اسم
+                      </span>
+                    </div>
+                    <p class="text-lg font-bold">
+                      المعنى: <span id="wordMeaningAr" class="underline"></span>
+                    </p>
+                    <p id="wordDefAr" class="text-base sm:text-lg leading-relaxed">
+                      التعريف العربي يظهر هنا.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- شريط إكمال المستوى والانتقال -->
+            <div id="levelActionFooter" class="pt-3 border-t-2 border-black flex flex-wrap items-center justify-between gap-3">
+              <div class="text-base sm:text-lg font-bold">
+                <span>الكلمات المكتملة في هذا المستوى: </span>
+                <span id="levelSolvedCounter">0 من 50</span>
+              </div>
+
+              <button id="btnNextQuestionOrLevel" type="button" class="btn-primary rounded-2xl px-6 py-3 text-lg sm:text-xl font-bold min-h-[52px]">
+                السؤال التالي
+              </button>
+            </div>
+          </div>
+
+          <!-- السهم الأيسر للتنقل للسؤال التالي -->
+          <div class="flex items-center">
+            <button id="btnNextQuestion" type="button" aria-label="السؤال التالي" class="btn-butter rounded-2xl p-3 sm:p-4 min-h-[72px] sm:min-h-[96px] flex flex-col items-center justify-center gap-1 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+              <span class="text-xs sm:text-sm font-bold">التالي</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. شاشة الانتقال بين المستويات -->
+      <section id="screenLevelTransition" class="hidden w-full max-w-2xl mx-auto">
+        <div class="bg-[#FFEDA8] border-2 border-black rounded-3xl p-6 sm:p-9 text-center space-y-5 shadow-sm">
+          <div class="inline-block bg-[#4E6813] text-[#F0E7DA] rounded-2xl px-5 py-2 text-lg font-bold">
+            اكتملت المرحلة بنجاح
+          </div>
+          <h2 id="transitionTitle" class="text-2xl sm:text-4xl font-bold">
+            أحسنت، أنهيت مستوى سهل
+          </h2>
+          <p id="transitionDesc" class="text-lg sm:text-xl leading-relaxed">
+            تستعدين الآن للانتقال إلى المستوى التالي.
+          </p>
+          <button id="btnContinueNextLevel" type="button" class="btn-primary rounded-2xl px-8 py-4 text-xl sm:text-2xl font-bold min-h-[58px] w-full sm:w-auto">
+            الانتقال للمستوى التالي
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. شاشة الملخص النهائي وسكور الأخطاء -->
+      <section id="screenSummary" class="hidden w-full space-y-6">
+        <div class="bg-[#FFEDA8] border-2 border-black rounded-3xl p-6 sm:p-8 text-center space-y-3 shadow-sm">
+          <h2 class="text-3xl sm:text-4xl font-bold">ملخص الأداء ومراجعة الأخطاء</h2>
+          <p class="text-lg sm:text-xl">
+            يوضح الجدول التالي الكلمات التي وقعت فيها أخطاء أثناء اللعب، مقسمة إلى عمود أخطاء الحروف وعمود أخطاء المعاني للمراجعة والاستفادة.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <span id="summaryTotalWords" class="bg-[#F0E7DA] border-2 border-black rounded-xl px-4 py-2 text-lg font-bold">
+              إجمالي الكلمات: 0
+            </span>
+            <span id="summarySpellingCount" class="bg-[#B0A6DF] border-2 border-black rounded-xl px-4 py-2 text-lg font-bold">
+              أخطاء الحروف: 0
+            </span>
+            <span id="summaryMeaningCount" class="bg-[#B0A6DF] border-2 border-black rounded-xl px-4 py-2 text-lg font-bold">
+              أخطاء المعنى: 0
+            </span>
+          </div>
+        </div>
+
+        <!-- عمودان منفصلان للأخطاء: السبيلنق والمعنى -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- العمود الأول: أخطاء الحروف (السبيلنق) -->
+          <div class="bg-white/95 border-2 border-black rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
+            <div class="bg-[#B0A6DF] border-2 border-black rounded-2xl p-3.5 text-center">
+              <h3 class="text-xl sm:text-2xl font-bold">أخطاء الحروف (السبيلنق)</h3>
+            </div>
+            <div id="spellingMistakesList" class="space-y-3">
+              <!-- قائمة أخطاء الحروف -->
+            </div>
+          </div>
+
+          <!-- العمود الثاني: أخطاء المعنى -->
+          <div class="bg-white/95 border-2 border-black rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
+            <div class="bg-[#FFEDA8] border-2 border-black rounded-2xl p-3.5 text-center">
+              <h3 class="text-xl sm:text-2xl font-bold">أخطاء المعنى</h3>
+            </div>
+            <div id="meaningMistakesList" class="space-y-3">
+              <!-- قائمة أخطاء المعنى -->
+            </div>
+          </div>
+        </div>
+
+        <!-- أزرار ما بعد النهاية -->
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <button id="btnSummaryRestart" type="button" class="btn-primary rounded-2xl px-8 py-4 text-xl font-bold min-h-[56px]">
+            إعادة اللعب بنفس الإعدادات
+          </button>
+          <button id="btnSummaryHome" type="button" class="btn-butter rounded-2xl px-8 py-4 text-xl font-bold min-h-[56px]">
+            العودة إلى القائمة الرئيسية
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. شاشة الخروج الآمنة -->
+      <section id="screenExited" class="hidden w-full max-w-xl mx-auto">
+        <div class="bg-[#F0E7DA] border-2 border-black rounded-3xl p-8 text-center space-y-5 shadow-sm">
+          <h2 class="text-2xl sm:text-3xl font-bold">تم الخروج من الجلسة الحالية</h2>
+          <p class="text-lg">نأمل أن تكوني قد استمتعت واستفدت من تعلم المفردات الجديدة.</p>
+          <button id="btnReturnFromExit" type="button" class="btn-primary rounded-2xl px-8 py-4 text-xl font-bold min-h-[56px]">
+            العودة إلى الواجهة الرئيسية
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- نافذة التأكيد المخصصة (للخروج أو الإعادة أو العودة للقائمة) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#F0E7DA] border-3 border-black rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-xl text-center">
+      <h3 id="confirmModalTitle" class="text-2xl font-bold">تأكيد الإجراء</h3>
+      <p id="confirmModalMessage" class="text-lg sm:text-xl leading-relaxed">
+        هل أنت متأكدة من رغبتك في المتابعة؟
+      </p>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button id="btnConfirmYes" type="button" class="btn-cherry-outline rounded-2xl px-6 py-3 text-lg font-bold min-h-[50px] flex-1">
+          نعم، تأكيد
+        </button>
+        <button id="btnConfirmNo" type="button" class="btn-primary rounded-2xl px-6 py-3 text-lg font-bold min-h-[50px] flex-1">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * قاعدة بيانات المفردات التعليمية المعتمدة (متوسطة ومتقدمة C1)
+     * موزعة على التصنيفات العشرة المتفق عليها مع نوع الكلمة وتعريفها بالإنجليزي والعربي
+     */
+    const VOCABULARY_BANK = [
+      // 1. الحياة اليومية والمنزل
+      { word: "House", posEn: "Noun", defEn: "a building that serves as living quarters for one or a few families", meaningAr: "منزل", posAr: "اسم", defAr: "بناء مخصص للسكن والإقامة العائلية.", category: "الحياة اليومية والمنزل", tier: "intermediate" },
+      { word: "Window", posEn: "Noun", defEn: "an opening in a wall or roof fitted with glass to admit light or air", meaningAr: "نافذة", posAr: "اسم", defAr: "فتحة في الجدار مزودة بالزجاج لإدخال الضوء والهواء.", category: "الحياة اليومية والمنزل", tier: "intermediate" },
+      { word: "Blanket", posEn: "Noun", defEn: "a large piece of soft fabric used as a bed covering for warmth", meaningAr: "غطاء", posAr: "اسم", defAr: "قطعة نسيج دافئة تُستخدم للتغطية أثناء النوم.", category: "الحياة اليومية والمنزل", tier: "intermediate" },
+      { word: "Pillow", posEn: "Noun", defEn: "a cushion used to support the head when sleeping or resting", meaningAr: "وسادة", posAr: "اسم", defAr: "مسند لين يوضع تحت الرأس عند النوم أو الاستلقاء.", category: "الحياة اليومية والمنزل", tier: "intermediate" },
+      { word: "Kitchen", posEn: "Noun", defEn: "a room or area equipped for preparing and cooking food", meaningAr: "مطبخ", posAr: "اسم", defAr: "حجرة مجهزة لإعداد الطعام وطهيه.", category: "الحياة اليومية والمنزل", tier: "intermediate" },
+      { word: "Curtain", posEn: "Noun", defEn: "a piece of cloth hung to cover a window or divide a room", meaningAr: "ستارة", posAr: "اسم", defAr: "قطعة قماش تُعلق على النوافذ لحجب الضوء أو الخصوصية.", category: "الحياة اليومية والمنزل", tier: "intermediate" },
+      { word: "Organize", posEn: "Verb", defEn: "to arrange things systematically into an orderly structure", meaningAr: "ينظم", posAr: "فعل", defAr: "يرتب الأشياء والأغراض في نسق واضح ومرتب.", category: "الحياة اليومية والمنزل", tier: "intermediate" },
+      { word: "Repair", posEn: "Verb", defEn: "to restore something damaged or broken to good working condition", meaningAr: "يصلح", posAr: "فعل", defAr: "يعيد الشيء المعطوب أو المكسور إلى حالته السليمة.", category: "الحياة اليومية والمنزل", tier: "intermediate" },
+      { word: "Threshold", posEn: "Noun", defEn: "the strip of wood or stone forming the bottom of a doorway", meaningAr: "عتبة الباب", posAr: "اسم", defAr: "الجزء السفلي عند مدخل الباب الذي يُخطى فوقه.", category: "الحياة اليومية والمنزل", tier: "advanced" },
+      { word: "Utensil", posEn: "Noun", defEn: "a handheld tool or container used for practical household or kitchen tasks", meaningAr: "أداة منزلية أو مطبخية", posAr: "اسم", defAr: "أداة يدوية تُستخدم في شؤون المنزل أو إعداد الطعام.", category: "الحياة اليومية والمنزل", tier: "advanced" },
+      { word: "Pantry", posEn: "Noun", defEn: "a small room or closet in which food, dishes, and provisions are stored", meaningAr: "مخزن المؤونة", posAr: "اسم", defAr: "حجرة صغيرة أو خزانة لحفظ الأطعمة والأواني.", category: "الحياة اليومية والمنزل", tier: "advanced" },
+      { word: "Renovate", posEn: "Verb", defEn: "to restore an old building or room to a good state of repair", meaningAr: "يجدد أو يرمم البناء", posAr: "فعل", defAr: "يصلح المبنى أو الغرفة ويجدد مظهرها ومرافقها.", category: "الحياة اليومية والمنزل", tier: "advanced" },
+      { word: "Ventilate", posEn: "Verb", defEn: "to cause fresh air to enter and circulate freely in a room or building", meaningAr: "يهوي المكان", posAr: "فعل", defAr: "يدخل الهواء النقي إلى الغرفة ويجدد هواءها.", category: "الحياة اليومية والمنزل", tier: "advanced" },
+      { word: "Sanitize", posEn: "Verb", defEn: "to clean something thoroughly in order to remove bacteria and germs", meaningAr: "يعقم أو يطهر", posAr: "فعل", defAr: "ينظف الأسطح والأدوات بعمق لإزالة الجراثيم.", category: "الحياة اليومية والمنزل", tier: "advanced" },
+      { word: "Serenity", posEn: "Noun", defEn: "the state of being calm, peaceful, and untroubled", meaningAr: "سكينة أو هدوء", posAr: "اسم", defAr: "حالة من الطمأنينة والهدوء النفسي والمكاني.", category: "الحياة اليومية والمنزل", tier: "advanced" },
+
+      // 2. الطعام والطبخ
+      { word: "Bread", posEn: "Noun", defEn: "a staple food made of flour, water, and yeast mixed together and baked", meaningAr: "خبز", posAr: "اسم", defAr: "طعام أساسي يُصنع من الدقيق والماء والخميرة ويُخبز.", category: "الطعام والطبخ", tier: "intermediate" },
+      { word: "Honey", posEn: "Noun", defEn: "a sweet thick golden liquid produced by bees from flower nectar", meaningAr: "عسل", posAr: "اسم", defAr: "سائل حلو المذاق ينتجه النحل من رحيق الأزهار.", category: "الطعام والطبخ", tier: "intermediate" },
+      { word: "Recipe", posEn: "Noun", defEn: "a set of instructions for preparing a particular dish including ingredients", meaningAr: "وصفة طهي", posAr: "اسم", defAr: "خطوات ومقادير محددة لإعداد طبق معين.", category: "الطعام والطبخ", tier: "intermediate" },
+      { word: "Breakfast", posEn: "Noun", defEn: "the first meal of the day usually eaten in the morning", meaningAr: "إفطار", posAr: "اسم", defAr: "الوجبة الصباحية الأولى في اليوم.", category: "الطعام والطبخ", tier: "intermediate" },
+      { word: "Vegetable", posEn: "Noun", defEn: "a plant or part of a plant used as food such as carrots or spinach", meaningAr: "خضار", posAr: "اسم", defAr: "نباتات أو أجزاء نباتية تؤكل طازجة أو مطهوة.", category: "الطعام والطبخ", tier: "intermediate" },
+      { word: "Bake", posEn: "Verb", defEn: "to cook food by dry heat without direct exposure to a flame usually in an oven", meaningAr: "يخبز", posAr: "فعل", defAr: "يطهو العجين أو الطعام بالحرارة الجافة داخل الفرن.", category: "الطعام والطبخ", tier: "intermediate" },
+      { word: "Boil", posEn: "Verb", defEn: "to heat a liquid until it reaches the temperature at which it bubbles", meaningAr: "يغلي", posAr: "فعل", defAr: "يسخن السائل حتى يصل لدرجة الغليان وتصاعد البخار.", category: "الطعام والطبخ", tier: "intermediate" },
+      { word: "Flour", posEn: "Noun", defEn: "a powder obtained by grinding grain typically wheat used to make bread", meaningAr: "دقيق", posAr: "اسم", defAr: "مسحوق ناعم ناتج عن طحن الحبوب كالقمح.", category: "الطعام والطبخ", tier: "intermediate" },
+      { word: "Condiment", posEn: "Noun", defEn: "a substance such as salt, mustard, or sauce used to add flavor to food", meaningAr: "متبل أو صلصة منكهة", posAr: "اسم", defAr: "إضافة غذائية تمنح الطعام نكهة مميزة عند التقديم.", category: "الطعام والطبخ", tier: "advanced" },
+      { word: "Simmer", posEn: "Verb", defEn: "to stay just below the boiling point while bubbling gently", meaningAr: "يغلي على نار هادئة", posAr: "فعل", defAr: "يطهو السائل برفق عند درجة حرارة قريبة من الغليان.", category: "الطعام والطبخ", tier: "advanced" },
+      { word: "Knead", posEn: "Verb", defEn: "to work flour and water into dough by pressing and folding with the hands", meaningAr: "يعجن", posAr: "فعل", defAr: "يدلك الدقيق والماء باليدين حتى يتماسك العجين.", category: "الطعام والطبخ", tier: "advanced" },
+      { word: "Garnish", posEn: "Noun or Verb", defEn: "to decorate or embellish food with small colorful edible items", meaningAr: "زينة الطبق", posAr: "اسم أو فعل", defAr: "تجميل الطبق عند التقديم بقطع غذائية تضيف مظهراً ونكهة.", category: "الطعام والطبخ", tier: "advanced" },
+      { word: "Nourishment", posEn: "Noun", defEn: "the food necessary for growth, health, and good condition", meaningAr: "تغذية أو غذاء مقوٍ", posAr: "اسم", defAr: "الغذاء اللازم لنمو الجسم والحفاظ على صحته.", category: "الطعام والطبخ", tier: "advanced" },
+      { word: "Perishable", posEn: "Adjective", defEn: "likely to decay or go bad quickly if not stored properly", meaningAr: "سريع التلف", posAr: "صفة", defAr: "طعام يفسد بسرعة إذا لم يُحفظ في ظروف مناسبة.", category: "الطعام والطبخ", tier: "advanced" },
+      { word: "Culinary", posEn: "Adjective", defEn: "of or for cooking and the art of preparing food", meaningAr: "متعلق بفنون الطهي", posAr: "صفة", defAr: "ما يرتبط بالمطبخ وأساليب إعداد الطعام.", category: "الطعام والطبخ", tier: "advanced" },
+
+      // 3. الرياضة واللياقة
+      { word: "Fitness", posEn: "Noun", defEn: "the condition of being physically fit and healthy through exercise", meaningAr: "لياقة بدنية", posAr: "اسم", defAr: "حالة الجسد السليم القادر على أداء النشاط البدني بكفاءة.", category: "الرياضة واللياقة", tier: "intermediate" },
+      { word: "Stadium", posEn: "Noun", defEn: "a large sports arena with tiers of seats for spectators", meaningAr: "ملعب", posAr: "اسم", defAr: "ساحة رياضية واسعة محاطة بمدرجات للمشاهدين.", category: "الرياضة واللياقة", tier: "intermediate" },
+      { word: "Champion", posEn: "Noun", defEn: "a person who has defeated all rivals in a sporting competition", meaningAr: "بطل", posAr: "اسم", defAr: "الفائز بالمركز الأول في مسابقة أو بطولة رياضية.", category: "الرياضة واللياقة", tier: "intermediate" },
+      { word: "Balance", posEn: "Noun", defEn: "an even distribution of weight enabling someone to remain upright and steady", meaningAr: "توازن", posAr: "اسم", defAr: "ثبات الجسم واستقراره دون ميل أو سقوط.", category: "الرياضة واللياقة", tier: "intermediate" },
+      { word: "Sprint", posEn: "Noun or Verb", defEn: "to run at full speed over a short distance", meaningAr: "عدو سريع", posAr: "اسم أو فعل", defAr: "الجري بأقصى سرعة ممكنة لمسافة قصيرة.", category: "الرياضة واللياقة", tier: "intermediate" },
+      { word: "Strength", posEn: "Noun", defEn: "the quality or state of being physically strong", meaningAr: "قوة بدنية", posAr: "اسم", defAr: "القدرة العضلية على التحمل وبذل الجهد.", category: "الرياضة واللياقة", tier: "intermediate" },
+      { word: "Referee", posEn: "Noun", defEn: "an official who watches a game closely to ensure that rules are adhered to", meaningAr: "حكم المباراة", posAr: "اسم", defAr: "المسؤول عن تطبيق قوانين اللعب وضبط سير المباراة.", category: "الرياضة واللياقة", tier: "intermediate" },
+      { word: "Practice", posEn: "Noun or Verb", defEn: "repeated exercise in an activity to acquire or maintain proficiency", meaningAr: "تدريب أو يتدرب", posAr: "اسم أو فعل", defAr: "ممارسة التمارين بانتظام لإتقان المهارة الرياضية.", category: "الرياضة واللياقة", tier: "intermediate" },
+      { word: "Endurance", posEn: "Noun", defEn: "the ability to sustain prolonged physical or mental effort", meaningAr: "قدرة التحمل والجلد", posAr: "اسم", defAr: "استطاعة الجسم مواصلة الجهد البدني لفترة طويلة.", category: "الرياضة واللياقة", tier: "advanced" },
+      { word: "Momentum", posEn: "Noun", defEn: "the impetus and driving force gained by a moving body or team", meaningAr: "زخم أو اندفاع حركي", posAr: "اسم", defAr: "قوة الاندفاع والتقدم المستمر أثناء الحركة أو المنافسة.", category: "الرياضة واللياقة", tier: "advanced" },
+      { word: "Agility", posEn: "Noun", defEn: "the ability to move quickly and easily with coordination", meaningAr: "رشاقة وسرعة حركة", posAr: "اسم", defAr: "القدرة على تغيير اتجاه الجسم بسرعة وخفة وتناسق.", category: "الرياضة واللياقة", tier: "advanced" },
+      { word: "Regimen", posEn: "Noun", defEn: "a prescribed course of exercise and nutrition for health improvement", meaningAr: "نظام تدريبي منضبط", posAr: "اسم", defAr: "برنامج منتظم للتمارين والغذاء لتعزيز اللياقة.", category: "الرياضة واللياقة", tier: "advanced" },
+      { word: "Perseverance", posEn: "Noun", defEn: "persistence in doing something despite difficulty or delay in success", meaningAr: "مثابرة وثبات", posAr: "اسم", defAr: "الاستمرار في التدريب والعمل رغم الصعوبات.", category: "الرياضة واللياقة", tier: "advanced" },
+      { word: "Strenuous", posEn: "Adjective", defEn: "requiring or using great exertion and physical effort", meaningAr: "شاق ومتطلب مجهوداً", posAr: "صفة", defAr: "تمرين أو نشاط يتطلب طاقة وجهداً كبيراً.", category: "الرياضة واللياقة", tier: "advanced" },
+      { word: "Precision", posEn: "Noun", defEn: "the quality of being exact and accurate in movement or execution", meaningAr: "دقة الأداء", posAr: "اسم", defAr: "إتقان الحركة والتصويب دون انحراف.", category: "الرياضة واللياقة", tier: "advanced" },
+
+      // 4. السفر والمواصلات
+      { word: "Travel", posEn: "Noun or Verb", defEn: "to make a journey typically of some length from one place to another", meaningAr: "سفر أو يسافر", posAr: "اسم أو فعل", defAr: "الانتقال من مكان إلى آخر بقصد الزيارة أو العمل.", category: "السفر والمواصلات", tier: "intermediate" },
+      { word: "Airport", posEn: "Noun", defEn: "a complex of runways and buildings for the takeoff and landing of aircraft", meaningAr: "مطار", posAr: "اسم", defAr: "مرفق مجهز لإقلاع وهبوط الطائرات واستقبال المسافرين.", category: "السفر والمواصلات", tier: "intermediate" },
+      { word: "Passport", posEn: "Noun", defEn: "an official document issued by a government certifying identity for foreign travel", meaningAr: "جواز سفر", posAr: "اسم", defAr: "وثيقة رسمية تثبت هوية المسافر وتسمح له بالتنقل بين الدول.", category: "السفر والمواصلات", tier: "intermediate" },
+      { word: "Compass", posEn: "Noun", defEn: "an instrument containing a magnetized pointer that shows the direction of north", meaningAr: "بوصلة", posAr: "اسم", defAr: "أداة لتحديد الاتجاهات الجغرافية الأربعة.", category: "السفر والمواصلات", tier: "intermediate" },
+      { word: "Luggage", posEn: "Noun", defEn: "suitcases or other bags in which to pack personal belongings for traveling", meaningAr: "أمتعة السفر", posAr: "اسم", defAr: "الحقائب والأغراض التي يحملها المسافر معه.", category: "السفر والمواصلات", tier: "intermediate" },
+      { word: "Bridge", posEn: "Noun", defEn: "a structure carrying a road or path across a river, road, or valley", meaningAr: "جسر", posAr: "اسم", defAr: "منشأة هندسية تربط بين ضفتين أو طريقين فوق عائق.", category: "السفر والمواصلات", tier: "intermediate" },
+      { word: "Explore", posEn: "Verb", defEn: "to travel in or through an unfamiliar area in order to learn about it", meaningAr: "يستكشف", posAr: "فعل", defAr: "يتجول في مكان جديد للتعرف على معالمه وتفاصيله.", category: "السفر والمواصلات", tier: "intermediate" },
+      { word: "Departure", posEn: "Noun", defEn: "the action of leaving especially to start a journey", meaningAr: "مغادرة", posAr: "اسم", defAr: "وقت أو فعل الانطلاق لبدء الرحلة.", category: "السفر والمواصلات", tier: "intermediate" },
+      { word: "Itinerary", posEn: "Noun", defEn: "a planned route or detailed schedule of a journey", meaningAr: "خط سير الرحلة", posAr: "اسم", defAr: "برنامج مفصل يوضح مسار الرحلة ومحطاتها ومواعيدها.", category: "السفر والمواصلات", tier: "advanced" },
+      { word: "Excursion", posEn: "Noun", defEn: "a short journey or trip especially one engaged in as a leisure activity", meaningAr: "نزهة أو رحلة قصيرة", posAr: "اسم", defAr: "جولة قصيرة منظمة بقصد الترويح والاستطلاع.", category: "السفر والمواصلات", tier: "advanced" },
+      { word: "Commute", posEn: "Noun or Verb", defEn: "to travel some distance between home and place of work on a regular basis", meaningAr: "تنقل يومي منتظم", posAr: "اسم أو فعل", defAr: "الانتقال المتكرر يومياً بين مقر السكن ومقر العمل.", category: "السفر والمواصلات", tier: "advanced" },
+      { word: "Congestion", posEn: "Noun", defEn: "the state of being overcrowded especially with traffic or people", meaningAr: "ازدحام مروري", posAr: "اسم", defAr: "تكدس المركبات في الطرق مما يبطئ حركة السير.", category: "السفر والمواصلات", tier: "advanced" },
+      { word: "Altitude", posEn: "Noun", defEn: "the height of an object or point in relation to sea level or ground level", meaningAr: "ارتفاع عن سطح البحر", posAr: "اسم", defAr: "مقدار علو الطائرة أو المكان فوق مستوى سطح البحر.", category: "السفر والمواصلات", tier: "advanced" },
+      { word: "Traverse", posEn: "Verb", defEn: "to travel across or through a region or obstacle", meaningAr: "يعبر أو يجتاز", posAr: "فعل", defAr: "يقطع مسافة أو منطقة من طرف إلى آخر.", category: "السفر والمواصلات", tier: "advanced" },
+      { word: "Picturesque", posEn: "Adjective", defEn: "visually attractive especially in a quaint or charming way", meaningAr: "خلاب وبديع المنظر", posAr: "صفة", defAr: "مكان يتميز بجمال طبيعي يلفت الأنظار.", category: "السفر والمواصلات", tier: "advanced" },
+
+      // 5. العمل والمهن
+      { word: "Manager", posEn: "Noun", defEn: "a person responsible for controlling or administering an organization or team", meaningAr: "مدير", posAr: "اسم", defAr: "الشخص المسؤول عن تنظيم العمل وتوجيه الفريق.", category: "العمل والمهن", tier: "intermediate" },
+      { word: "Project", posEn: "Noun", defEn: "an individual or collaborative enterprise carefully planned to achieve an aim", meaningAr: "مشروع", posAr: "اسم", defAr: "خطة عمل منظمة تهدف لتحقيق نتيجة محددة.", category: "العمل والمهن", tier: "intermediate" },
+      { word: "Meeting", posEn: "Noun", defEn: "an assembly of people for a particular purpose especially for formal discussion", meaningAr: "اجتماع", posAr: "اسم", defAr: "لقاء يجمع أعضاء الفريق لمناقشة الأعمال واتخاذ القرارات.", category: "العمل والمهن", tier: "intermediate" },
+      { word: "Contract", posEn: "Noun", defEn: "a written or spoken agreement intended to be enforceable by law", meaningAr: "عقد", posAr: "اسم", defAr: "اتفاق رسمي مكتوب يحدد حقوق والتزامات الأطراف.", category: "العمل والمهن", tier: "intermediate" },
+      { word: "Salary", posEn: "Noun", defEn: "a fixed regular payment typically paid on a monthly basis to an employee", meaningAr: "راتب", posAr: "اسم", defAr: "الأجر الشهري الثابت الذي يتقاضاه الموظف.", category: "العمل والمهن", tier: "intermediate" },
+      { word: "Colleague", posEn: "Noun", defEn: "a person with whom one works in a profession or business", meaningAr: "زميل عمل", posAr: "اسم", defAr: "الشخص الذي يشاركك العمل في المؤسسة أو المهنة نفسها.", category: "العمل والمهن", tier: "intermediate" },
+      { word: "Strategy", posEn: "Noun", defEn: "a plan of action designed to achieve a long-term or overall aim", meaningAr: "استراتيجية", posAr: "اسم", defAr: "خطة شاملة بعيدة المدى لتحقيق أهداف المؤسسة.", category: "العمل والمهن", tier: "intermediate" },
+      { word: "Approve", posEn: "Verb", defEn: "to officially agree to or accept as satisfactory", meaningAr: "يوافق أو يعتمد", posAr: "فعل", defAr: "يمنح الإذن الرسمي أو القبول لخطة أو طلب.", category: "العمل والمهن", tier: "intermediate" },
+      { word: "Hierarchy", posEn: "Noun", defEn: "a system in which members of an organization are ranked according to authority", meaningAr: "تسلسل هرمي إداري", posAr: "اسم", defAr: "تنظيم يحدد مستويات المسؤولية والصلاحيات داخل المؤسسة.", category: "العمل والمهن", tier: "advanced" },
+      { word: "Compliance", posEn: "Noun", defEn: "the action or fact of complying with a wish, command, or regulation", meaningAr: "امتثال والتزام بالأنظمة", posAr: "اسم", defAr: "التقيد التام بالقوانين والمعايير المهنية المعتمدة.", category: "العمل والمهن", tier: "advanced" },
+      { word: "Consensus", posEn: "Noun", defEn: "a general agreement among a group of people", meaningAr: "إجماع وتوافق عام", posAr: "اسم", defAr: "اتفاق جماعي بين أعضاء الفريق أو اللجنة على قرار واحد.", category: "العمل والمهن", tier: "advanced" },
+      { word: "Feasibility", posEn: "Noun", defEn: "the state or degree of being easily or conveniently done", meaningAr: "جدوى عملية", posAr: "اسم", defAr: "مدى قابلية المشروع للتنفيذ والنجاح من الناحية العملية والمالية.", category: "العمل والمهن", tier: "advanced" },
+      { word: "Delegate", posEn: "Verb", defEn: "to entrust a task or responsibility to another person typically one less senior", meaningAr: "يفوض مهمة", posAr: "فعل", defAr: "يسند مهمة أو صلاحية إلى عضو آخر في الفريق.", category: "العمل والمهن", tier: "advanced" },
+      { word: "Streamline", posEn: "Verb", defEn: "to make an organization or system more efficient by employing faster methods", meaningAr: "يبسط الإجراءات ويرفع كفاءتها", posAr: "فعل", defAr: "يحسن سير العمل بإزالة الخطوات المعقدة وغير الضرورية.", category: "العمل والمهن", tier: "advanced" },
+      { word: "Lucrative", posEn: "Adjective", defEn: "producing a great deal of profit", meaningAr: "مربح ومجزٍ مالياً", posAr: "صفة", defAr: "نشاط تجاري يحقق عوائد مالية عالية.", category: "العمل والمهن", tier: "advanced" },
+
+      // 6. التقنية والعلوم
+      { word: "Network", posEn: "Noun", defEn: "a group or system of interconnected people or computers", meaningAr: "شبكة", posAr: "اسم", defAr: "مجموعة من الأجهزة المترابطة لتبادل البيانات والموارد.", category: "التقنية والعلوم", tier: "intermediate" },
+      { word: "Database", posEn: "Noun", defEn: "a structured set of data held in a computer especially one accessible in various ways", meaningAr: "قاعدة بيانات", posAr: "اسم", defAr: "مخزن رقمي منظم لحفظ المعلومات واسترجاعها بسرعة.", category: "التقنية والعلوم", tier: "intermediate" },
+      { word: "Gravity", posEn: "Noun", defEn: "the force that attracts a body toward the center of the earth", meaningAr: "جاذبية", posAr: "اسم", defAr: "القوة الطبيعية التي تجذب الأجسام نحو مركز الأرض.", category: "التقنية والعلوم", tier: "intermediate" },
+      { word: "Battery", posEn: "Noun", defEn: "a container consisting of cells in which chemical energy is converted into electricity", meaningAr: "بطارية", posAr: "اسم", defAr: "مصدر لتخزين الطاقة وتزويد الأجهزة بالكهرباء.", category: "التقنية والعلوم", tier: "intermediate" },
+      { word: "Molecule", posEn: "Noun", defEn: "a group of atoms bonded together representing the smallest fundamental unit of a compound", meaningAr: "جزيء", posAr: "اسم", defAr: "أصغر وحدة من المادة الكيميائية تتكون من ذرتين أو أكثر.", category: "التقنية والعلوم", tier: "intermediate" },
+      { word: "Software", posEn: "Noun", defEn: "the programs and other operating information used by a computer", meaningAr: "برمجيات", posAr: "اسم", defAr: "التطبيقات والأنظمة التي تشغل الحاسوب وتنفذ المهام.", category: "التقنية والعلوم", tier: "intermediate" },
+      { word: "Discover", posEn: "Verb", defEn: "to find unexpectedly or during a search", meaningAr: "يكتشف", posAr: "فعل", defAr: "يتوصل إلى حقيقة علمية أو شيء لم يكن معروفاً من قبل.", category: "التقنية والعلوم", tier: "intermediate" },
+      { word: "Energy", posEn: "Noun", defEn: "power derived from physical or chemical resources to provide light and heat", meaningAr: "طاقة", posAr: "اسم", defAr: "القدرة على بذل شغل أو إحداث تغيير فيزيائي.", category: "التقنية والعلوم", tier: "intermediate" },
+      { word: "Encryption", posEn: "Noun", defEn: "the process of converting information or data into a code to prevent unauthorized access", meaningAr: "تشفير البيانات", posAr: "اسم", defAr: "تحويل المعلومات إلى رموز لحمايتها من الاطلاع غير المصرح به.", category: "التقنية والعلوم", tier: "advanced" },
+      { word: "Algorithm", posEn: "Noun", defEn: "a process or set of rules to be followed in calculations or problem-solving operations", meaningAr: "خوارزمية", posAr: "اسم", defAr: "سلسلة خطوات منطقية متسلسلة لحل مسألة برمجية أو رياضية.", category: "التقنية والعلوم", tier: "advanced" },
+      { word: "Catalyst", posEn: "Noun", defEn: "a substance that increases the rate of a chemical reaction without undergoing permanent change", meaningAr: "محفز للتفاعل", posAr: "اسم", defAr: "مادة تسرع التفاعل الكيميائي دون أن تُستهلك فيه.", category: "التقنية والعلوم", tier: "advanced" },
+      { word: "Empirical", posEn: "Adjective", defEn: "based on, concerned with, or verifiable by observation or experience rather than theory", meaningAr: "تجريبي", posAr: "صفة", defAr: "قائم على الملاحظة والاختبار العملي الدقيق.", category: "التقنية والعلوم", tier: "advanced" },
+      { word: "Anomaly", posEn: "Noun", defEn: "something that deviates from what is standard, normal, or expected", meaningAr: "شذوذ أو مخالفة للنمط", posAr: "اسم", defAr: "قراءة أو ظاهرة تخرج عن القاعدة المعتادة في البيانات.", category: "التقنية والعلوم", tier: "advanced" },
+      { word: "Calibrate", posEn: "Verb", defEn: "to correlate the readings of an instrument with those of a standard in order to check accuracy", meaningAr: "يعاير أداة قياس", posAr: "فعل", defAr: "يضبط دقة الجهاز العلمي بمقارنته بمعيار ثابت.", category: "التقنية والعلوم", tier: "advanced" },
+      { word: "Synthesis", posEn: "Noun", defEn: "the combination of components or elements to form a connected whole", meaningAr: "تركيب أو توليف علمي", posAr: "اسم", defAr: "دمج عناصر أو مركبات لإنتاج مادة أو فكرة متكاملة.", category: "التقنية والعلوم", tier: "advanced" },
+
+      // 7. الطبيعة والبيئة
+      { word: "Forest", posEn: "Noun", defEn: "a large area covered chiefly with trees and undergrowth", meaningAr: "غابة", posAr: "اسم", defAr: "مساحة واسعة كثيفة الأشجار والنباتات الطبيعية.", category: "الطبيعة والبيئة", tier: "intermediate" },
+      { word: "Mountain", posEn: "Noun", defEn: "a large natural elevation of the earth's surface rising abruptly from the surrounding level", meaningAr: "جبل", posAr: "اسم", defAr: "تضريس أرضي مرتفع ذو قمة واضحة.", category: "الطبيعة والبيئة", tier: "intermediate" },
+      { word: "Climate", posEn: "Noun", defEn: "the weather conditions prevailing in an area in general or over a long period", meaningAr: "مناخ", posAr: "اسم", defAr: "حالة الجو السائدة في إقليم معين على مدى سنوات طويلة.", category: "الطبيعة والبيئة", tier: "intermediate" },
+      { word: "Desert", posEn: "Noun", defEn: "a dry barren area of land especially one covered with sand", meaningAr: "صحراء", posAr: "اسم", defAr: "أرض جافة قليلة الأمطار والنبات تغطيها الرمال أو الصخور.", category: "الطبيعة والبيئة", tier: "intermediate" },
+      { word: "Breeze", posEn: "Noun", defEn: "a gentle and pleasant light wind", meaningAr: "نسيم", posAr: "اسم", defAr: "ريح خفيفة لطيفة منعشة.", category: "الطبيعة والبيئة", tier: "intermediate" },
+      { word: "Island", posEn: "Noun", defEn: "a piece of land surrounded completely by water", meaningAr: "جزيرة", posAr: "اسم", defAr: "مساحة من اليابسة تحيط بها المياه من جميع الجهات.", category: "الطبيعة والبيئة", tier: "intermediate" },
+      { word: "Recycle", posEn: "Verb", defEn: "to convert waste into reusable material", meaningAr: "يعيد تدوير", posAr: "فعل", defAr: "يعالج المواد المستهلكة لإعادة استخدامها وحماية البيئة.", category: "الطبيعة والبيئة", tier: "intermediate" },
+      { word: "Harvest", posEn: "Noun or Verb", defEn: "the process or period of gathering in crops", meaningAr: "حصاد", posAr: "اسم أو فعل", defAr: "جمع المحاصيل الزراعية عند نضجها.", category: "الطبيعة والبيئة", tier: "intermediate" },
+      { word: "Biodiversity", posEn: "Noun", defEn: "the variety of plant and animal life in the world or in a particular habitat", meaningAr: "تنوع بيولوجي", posAr: "اسم", defAr: "تعدد أنواع الكائنات الحية النباتية والحيوانية في البيئة.", category: "الطبيعة والبيئة", tier: "advanced" },
+      { word: "Erosion", posEn: "Noun", defEn: "the gradual destruction or wearing away of soil and rock by wind or water", meaningAr: "انجراف التربة وتآكلها", posAr: "اسم", defAr: "تآكل الطبقة السطحية للأرض بفعل الرياح أو المياه الجارية.", category: "الطبيعة والبيئة", tier: "advanced" },
+      { word: "Archipelago", posEn: "Noun", defEn: "a group or chain of islands clustered together in a sea or ocean", meaningAr: "أرخبيل", posAr: "اسم", defAr: "مجموعة من الجزر المتقاربة في البحر أو المحيط.", category: "الطبيعة والبيئة", tier: "advanced" },
+      { word: "Drought", posEn: "Noun", defEn: "a prolonged period of abnormally low rainfall leading to a shortage of water", meaningAr: "جفاف", posAr: "اسم", defAr: "انحباس الأمطار لفترة طويلة مما يسبب نقص المياه.", category: "الطبيعة والبيئة", tier: "advanced" },
+      { word: "Sustainable", posEn: "Adjective", defEn: "able to be maintained at a certain rate or level without depleting natural resources", meaningAr: "مستدام", posAr: "صفة", defAr: "أسلوب يحافظ على الموارد البيئية للأجيال القادمة.", category: "الطبيعة والبيئة", tier: "advanced" },
+      { word: "Pristine", posEn: "Adjective", defEn: "in its original condition; unspoiled and clean", meaningAr: "بكر ونقي", posAr: "صفة", defAr: "طبيعة نقية لم تتأثر بالتلوث أو العبث.", category: "الطبيعة والبيئة", tier: "advanced" },
+      { word: "Estuary", posEn: "Noun", defEn: "the tidal mouth of a large river where the tide meets the stream", meaningAr: "مصب النهر", posAr: "اسم", defAr: "المنطقة التي يلتقي فيها ماء النهر العذب بماء البحر.", category: "الطبيعة والبيئة", tier: "advanced" },
+
+      // 8. المشاعر والصفات
+      { word: "Courage", posEn: "Noun", defEn: "the ability to do something that frightens one; bravery", meaningAr: "شجاعة", posAr: "اسم", defAr: "قوة القلب والإقدام عند مواجهة الصعاب.", category: "المشاعر والصفات", tier: "intermediate" },
+      { word: "Patience", posEn: "Noun", defEn: "the capacity to accept or tolerate delay, trouble, or suffering without getting angry", meaningAr: "صبر", posAr: "اسم", defAr: "القدرة على التحمل والانتظار بهدوء دون تذمر.", category: "المشاعر والصفات", tier: "intermediate" },
+      { word: "Honesty", posEn: "Noun", defEn: "the quality of being truthful, sincere, and free of deceit", meaningAr: "صدق وأمانة", posAr: "اسم", defAr: "التزام الحق في القول والعمل والوفاء بالثقة.", category: "المشاعر والصفات", tier: "intermediate" },
+      { word: "Gratitude", posEn: "Noun", defEn: "the quality of being thankful and readiness to show appreciation", meaningAr: "امتنان", posAr: "اسم", defAr: "الشعور بالشكر والتقدير لمن أسدى معروفاً.", category: "المشاعر والصفات", tier: "intermediate" },
+      { word: "Gentle", posEn: "Adjective", defEn: "having or showing a mild, kind, or tender temperament", meaningAr: "لطيف ورقيق", posAr: "صفة", defAr: "يتسم باللين والرفق في التعامل مع الآخرين.", category: "المشاعر والصفات", tier: "intermediate" },
+      { word: "Diligent", posEn: "Adjective", defEn: "having or showing care and conscientiousness in one's work or duties", meaningAr: "مجتهد ومثابر", posAr: "صفة", defAr: "يؤدي عمله بعناية وإتقان واستمرار.", category: "المشاعر والصفات", tier: "intermediate" },
+      { word: "Empathy", posEn: "Noun", defEn: "the ability to understand and share the feelings of another", meaningAr: "تعاطف", posAr: "اسم", defAr: "القدرة على تفهم مشاعر الآخرين ومشاركتهم وجدانياً.", category: "المشاعر والصفات", tier: "intermediate" },
+      { word: "Modesty", posEn: "Noun", defEn: "the quality or state of being unassuming in the estimation of one's abilities", meaningAr: "تواضع", posAr: "اسم", defAr: "عدم التكبر والترفع عن التباهي أمام الناس.", category: "المشاعر والصفات", tier: "intermediate" },
+      { word: "Integrity", posEn: "Noun", defEn: "the quality of being honest and having strong moral principles", meaningAr: "نزاهة واستقامة", posAr: "اسم", defAr: "التمسك بالمبادئ الأخلاقية والصدق في السر والعلن.", category: "المشاعر والصفات", tier: "advanced" },
+      { word: "Altruism", posEn: "Noun", defEn: "disinterested and selfless concern for the well-being of others", meaningAr: "إيثار", posAr: "اسم", defAr: "تقديم مصلحة الآخرين وخيرهم على المصلحة الشخصية.", category: "المشاعر والصفات", tier: "advanced" },
+      { word: "Tenacity", posEn: "Noun", defEn: "the quality or fact of being very determined and persistent", meaningAr: "إصرار وعزيمة صلبة", posAr: "اسم", defAr: "التمسك بالهدف وعدم التراجع أمام العقبات.", category: "المشاعر والصفات", tier: "advanced" },
+      { word: "Candor", posEn: "Noun", defEn: "the quality of being open and honest in expression; frankness", meaningAr: "صراحة ووضوح", posAr: "اسم", defAr: "التعبير عن الرأي بصدق وشفافية دون مواربة.", category: "المشاعر والصفات", tier: "advanced" },
+      { word: "Eloquent", posEn: "Adjective", defEn: "fluent or persuasive in speaking or writing", meaningAr: "بليغ وفصيح", posAr: "صفة", defAr: "قادر على التعبير عن الأفكار بوضوح وجمال لغوي.", category: "المشاعر والصفات", tier: "advanced" },
+      { word: "Pragmatic", posEn: "Adjective", defEn: "dealing with things sensibly and realistically in a way based on practical considerations", meaningAr: "عملي وواقعي", posAr: "صفة", defAr: "يعالج المواقف بحلول قابلة للتطبيق بعيداً عن التعقيد.", category: "المشاعر والصفات", tier: "advanced" },
+      { word: "Resilient", posEn: "Adjective", defEn: "able to withstand or recover quickly from difficult conditions", meaningAr: "صامد وسريع التعافي", posAr: "صفة", defAr: "يستعيد توازنه وقوته بسرعة بعد الأزمات.", category: "المشاعر والصفات", tier: "advanced" },
+
+      // 9. الفنون والثقافة
+      { word: "Heritage", posEn: "Noun", defEn: "valued objects and qualities such as cultural traditions passed down from previous generations", meaningAr: "تراث", posAr: "اسم", defAr: "الموروث الثقافي والحضاري المنتقل عبر الأجيال.", category: "الفنون والثقافة", tier: "intermediate" },
+      { word: "Poetry", posEn: "Noun", defEn: "literary work in which special intensity is given to the expression of feelings by distinctive style and rhythm", meaningAr: "شعر", posAr: "اسم", defAr: "فن أدبي موزون يعبر عن المشاعر والأفكار بلغة رفيعة.", category: "الفنون والثقافة", tier: "intermediate" },
+      { word: "Museum", posEn: "Noun", defEn: "a building in which objects of historical, scientific, or artistic interest are stored and exhibited", meaningAr: "متحف", posAr: "اسم", defAr: "مؤسسة تحفظ وتعرض الآثار والتحف الفنية والتاريخية.", category: "الفنون والثقافة", tier: "intermediate" },
+      { word: "Sculpture", posEn: "Noun", defEn: "the art of making two- or three-dimensional representative or abstract forms by carving stone or wood", meaningAr: "نحت", posAr: "اسم", defAr: "فن تشكيل المجسمات الفنية من الحجر أو الخشب أو المعدن.", category: "الفنون والثقافة", tier: "intermediate" },
+      { word: "Melody", posEn: "Noun", defEn: "a sequence of single notes that is musically satisfying", meaningAr: "لحن", posAr: "اسم", defAr: "تتابع متناغم من النغمات الصوتية أو الموسيقية.", category: "الفنون والثقافة", tier: "intermediate" },
+      { word: "Canvas", posEn: "Noun", defEn: "a strong coarse unbleached cloth used as a surface for oil painting", meaningAr: "قماش اللوحة", posAr: "اسم", defAr: "النسيج المشدود الذي يرسم عليه الفنان لوحته.", category: "الفنون والثقافة", tier: "intermediate" },
+      { word: "Inspire", posEn: "Verb", defEn: "to fill someone with the urge or ability to do or feel something creative", meaningAr: "يلهم", posAr: "فعل", defAr: "يبعث في النفس أفكاراً إبداعية وحماساً للعمل الفني.", category: "الفنون والثقافة", tier: "intermediate" },
+      { word: "Pattern", posEn: "Noun", defEn: "a repeated decorative design", meaningAr: "نمط أو زخرفة", posAr: "اسم", defAr: "وحدة شكلية تتكرر بانتظام في التصميم والفنون.", category: "الفنون والثقافة", tier: "intermediate" },
+      { word: "Tapestry", posEn: "Noun", defEn: "a piece of thick textile fabric with pictures or designs formed by weaving colored threads", meaningAr: "نسيج زخرفي مطرز", posAr: "اسم", defAr: "قطعة نسيج فنية منسوجة بخيوط ملونة تشكل مشاهد زخرفية.", category: "الفنون والثقافة", tier: "advanced" },
+      { word: "Allegory", posEn: "Noun", defEn: "a story, poem, or picture that can be interpreted to reveal a hidden moral or meaning", meaningAr: "مجاز أو قصة رمزية", posAr: "اسم", defAr: "عمل أدبي أو فني يحمل دلالة أخلاقية أو فكرية عميقة.", category: "الفنون والثقافة", tier: "advanced" },
+      { word: "Anthology", posEn: "Noun", defEn: "a published collection of poems or other pieces of writing", meaningAr: "مختارات أدبية", posAr: "اسم", defAr: "كتاب يجمع روائع القصائد أو النصوص المختارة لعدة أدباء.", category: "الفنون والثقافة", tier: "advanced" },
+      { word: "Chronicle", posEn: "Noun", defEn: "a factual written account of important or historical events in the order of their occurrence", meaningAr: "حولية أو سجل تاريخي", posAr: "اسم", defAr: "تدوين متسلسل للأحداث التاريخية والثقافية حسب زمنها.", category: "الفنون والثقافة", tier: "advanced" },
+      { word: "Curate", posEn: "Verb", defEn: "to select, organize, and look after the items in a collection or exhibition", meaningAr: "ينسق معرضاً فنياً", posAr: "فعل", defAr: "يختار الأعمال الفنية وينظم طريقة عرضها للجمهور.", category: "الفنون والثقافة", tier: "advanced" },
+      { word: "Nuance", posEn: "Noun", defEn: "a subtle difference in or shade of meaning, expression, or color", meaningAr: "فارق دقيق في المعنى أو اللون", posAr: "اسم", defAr: "تفصيل لطيف يميز درجة اللون أو دقة التعبير.", category: "الفنون والثقافة", tier: "advanced" },
+      { word: "Sublime", posEn: "Adjective", defEn: "of such excellence, grandeur, or beauty as to inspire great admiration or awe", meaningAr: "سامٍ ومهيب", posAr: "صفة", defAr: "عمل بلغ ذروة الجمال والجلال الفني.", category: "الفنون والثقافة", tier: "advanced" },
+
+      // 10. التعليم واللغة
+      { word: "Library", posEn: "Noun", defEn: "a building or room containing collections of books and periodicals for reading or borrowing", meaningAr: "مكتبة", posAr: "اسم", defAr: "مكان يضم الكتب والمراجع للقراءة والبحث العلمي.", category: "التعليم واللغة", tier: "intermediate" },
+      { word: "Grammar", posEn: "Noun", defEn: "the whole system and structure of a language including syntax and morphology", meaningAr: "قواعد اللغة", posAr: "اسم", defAr: "الضوابط التي تحكم بناء الجمل وصياغة الكلمات في اللغة.", category: "التعليم واللغة", tier: "intermediate" },
+      { word: "Synonym", posEn: "Noun", defEn: "a word or phrase that means exactly or nearly the same as another word", meaningAr: "مرادف", posAr: "اسم", defAr: "كلمة توافق كلمة أخرى في المعنى أو تقاربه.", category: "التعليم واللغة", tier: "intermediate" },
+      { word: "Lecture", posEn: "Noun", defEn: "an educational talk to an audience especially students in a university", meaningAr: "محاضرة", posAr: "اسم", defAr: "درس علمي يلقيه الأستاذ على الطلبة في الجامعة.", category: "التعليم واللغة", tier: "intermediate" },
+      { word: "Summary", posEn: "Noun", defEn: "a brief statement or account of the main points of something", meaningAr: "ملخص", posAr: "اسم", defAr: "عرض موجز يجمع أهم الأفكار الرئيسية في النص.", category: "التعليم واللغة", tier: "intermediate" },
+      { word: "Analyze", posEn: "Verb", defEn: "to examine methodically and in detail the constitution or structure of something", meaningAr: "يحلل", posAr: "فعل", defAr: "يفكك النص أو المسألة إلى عناصرها لفهمها بعمق.", category: "التعليم واللغة", tier: "intermediate" },
+      { word: "Fluency", posEn: "Noun", defEn: "the ability to speak or write a language easily and accurately", meaningAr: "طلاقة لغوية", posAr: "اسم", defAr: "القدرة على التحدث والكتابة باللغة بسلاسة ودقة.", category: "التعليم واللغة", tier: "intermediate" },
+      { word: "Dictionary", posEn: "Noun", defEn: "a book or electronic resource that lists the words of a language and gives their meaning", meaningAr: "معجم أو قاموس", posAr: "اسم", defAr: "مرجع يرتب مفردات اللغة ويشرح معانيها واشتقاقاتها.", category: "التعليم واللغة", tier: "intermediate" },
+      { word: "Pedagogy", posEn: "Noun", defEn: "the method and practice of teaching especially as an academic subject", meaningAr: "أصول التدريس", posAr: "اسم", defAr: "علم طرائق التعليم وأساليب إيصال المعرفة للطلبة.", category: "التعليم واللغة", tier: "advanced" },
+      { word: "Rhetoric", posEn: "Noun", defEn: "the art of effective or persuasive speaking or writing", meaningAr: "بلاغة وفن الخطابة", posAr: "اسم", defAr: "القدرة على صياغة الكلام المؤثر المقنع المطابق لمقتضى الحال.", category: "التعليم واللغة", tier: "advanced" },
+      { word: "Etymology", posEn: "Noun", defEn: "the study of the origin of words and the way in which their meanings have changed", meaningAr: "علم أصول الكلمات", posAr: "اسم", defAr: "فرع لغوي يبحث في جذور المفردات وتطور دلالاتها عبر الزمن.", category: "التعليم واللغة", tier: "advanced" },
+      { word: "Coherent", posEn: "Adjective", defEn: "logical and consistent; forming a unified whole", meaningAr: "مترابط ومتماسك منطقياً", posAr: "صفة", defAr: "نص أو حجة تتسلسل أفكارها بوضوح واتساق.", category: "التعليم واللغة", tier: "advanced" },
+      { word: "Concise", posEn: "Adjective", defEn: "giving a lot of information clearly and in a few words; brief but comprehensive", meaningAr: "موجز ومختصر", posAr: "صفة", defAr: "تعبير يجمع المعنى الكامل بأقل عدد من الألفاظ.", category: "التعليم واللغة", tier: "advanced" },
+      { word: "Scrutinize", posEn: "Verb", defEn: "to examine or inspect closely and thoroughly", meaningAr: "يفحص ويدقق بعمق", posAr: "فعل", defAr: "يدرس النص أو الدليل بعناية فائقة لاكتشاف أدق التفاصيل.", category: "التعليم واللغة", tier: "advanced" },
+      { word: "Erudite", posEn: "Adjective", defEn: "having or showing great knowledge or learning", meaningAr: "واسع العلم والمعرفة", posAr: "صفة", defAr: "باحث أو عالم متبحر في القراءة والعلوم.", category: "التعليم واللغة", tier: "advanced" }
+    ];
+
+    /**
+     * حالة اللعبة وإعدادات الجلسة
+     */
+    const state = {
+      mode: "default", // "default" | "custom"
+      levelsQueue: [1, 2, 3],
+      currentLevelQueueIndex: 0,
+      questionsPerLevel: 50,
+      selectedCategory: "all",
+      selectedTier: "all",
+      customTimerSeconds: 90,
+      questions: [],
+      currentQuestionIndex: 0,
+      timeRemaining: 0,
+      timerInterval: null,
+      usedWordKeys: new Set(),
+      // سجل الأخطاء في عمودين منفصلين
+      spellingMistakes: {}, // { word: { word, count } }
+      meaningMistakes: {},  // { word: { word, meaningAr, count } }
+      totalWordsPresented: 0,
+      pendingConfirmAction: null
+    };
+
+    const LEVEL_LABELS = {
+      1: "سهل",
+      2: "متوسط",
+      3: "صعب"
+    };
+
+    // عناصر الواجهة
+    const screens = {
+      home: document.getElementById("screenHome"),
+      game: document.getElementById("screenGame"),
+      transition: document.getElementById("screenLevelTransition"),
+      summary: document.getElementById("screenSummary"),
+      exited: document.getElementById("screenExited")
+    };
+
+    const topBar = document.getElementById("gameTopBar");
+
+    // دوال مساعدة
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(screenName) {
+      Object.values(screens).forEach(el => el.classList.add("hidden"));
+      screens[screenName].classList.remove("hidden");
+
+      if (screenName === "game") {
+        topBar.classList.remove("hidden");
+      } else {
+        topBar.classList.add("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("confirmModalTitle").textContent = title;
+      document.getElementById("confirmModalMessage").textContent = message;
+      state.pendingConfirmAction = onConfirm;
+      const modal = document.getElementById("confirmModal");
+      modal.classList.remove("hidden");
+      document.getElementById("btnConfirmNo").focus();
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.add("hidden");
+      state.pendingConfirmAction = null;
+    }
+
+    /**
+     * توليد سؤال من كلمة مختارة بحسب عدد الحروف الناقصة (1 أو 2 أو 3)
+     */
+    function createQuestionObject(entry, missingCount) {
+      const letters = entry.word.split("");
+      const validIndices = letters
+        .map((ch, idx) => (/[a-zA-Z]/.test(ch) ? idx : -1))
+        .filter(idx => idx !== -1);
+
+      const actualMissingCount = Math.min(missingCount, Math.max(1, validIndices.length - 1));
+      const chosenIndices = shuffleArray(validIndices)
+        .slice(0, actualMissingCount)
+        .sort((a, b) => a - b);
+
+      // بناء خيارات الحروف القابلة للضغط (الحروف الصحيحة + حروف مشتتة)
+      const requiredLetters = chosenIndices.map(idx => letters[idx].toLowerCase());
+      const alphabet = "abcdefghijklmnopqrstuvwxyz".split("");
+      const distractorsPool = shuffleArray(
+        alphabet.filter(ch => !requiredLetters.includes(ch))
+      );
+
+      const totalTiles = Math.max(6, requiredLetters.length + 4);
+      const choiceLetters = shuffleArray([
+        ...requiredLetters,
+        ...distractorsPool.slice(0, totalTiles - requiredLetters.length)
+      ]);
+
+      // بناء 3 خيارات للمعنى العربي (1 صحيح + 2 مشتتة من نفس التصنيف أو القاموس)
+      const sameCatDistractors = VOCABULARY_BANK.filter(
+        item => item.meaningAr !== entry.meaningAr && item.category === entry.category
+      );
+      const otherDistractors = VOCABULARY_BANK.filter(
+        item => item.meaningAr !== entry.meaningAr
+      );
+      const poolForMeaning = sameCatDistractors.length >= 2 ? sameCatDistractors : otherDistractors;
+      const wrongMeanings = shuffleArray(poolForMeaning)
+        .slice(0, 2)
+        .map(item => item.meaningAr);
+
+      const meaningOptions = shuffleArray([entry.meaningAr, ...wrongMeanings]);
+
+      return {
+        entry,
+        missingIndices: chosenIndices,
+        filledLetters: {}, // { index: letter }
+        activeSlotIndex: chosenIndices[0],
+        choiceLetters,
+        usedTileIndices: [], // تتبع الأزرار المضغوطة لحروف مكررة
+        isWordCompleted: false,
+        isMeaningCompleted: false,
+        revealedByTimeout: false,
+        meaningOptions,
+        wrongMeaningPicked: new Set(),
+        helpOpen: false,
+        helpOptions: []
+      };
+    }
+
+    /**
+     * تجهيز أسئلة المستوى الحالي مع ضمان توفير العدد المطلوب (50، 150، 300، أو 600) بسلاسة
+     */
+    function buildQuestionsForCurrentLevel() {
+      const missingCount = state.levelsQueue[state.currentLevelQueueIndex];
+      const targetCount = state.questionsPerLevel;
+
+      // 1. الكلمات المطابقة للتصنيف ومستوى المفردات
+      let primaryPool = VOCABULARY_BANK.filter(item => {
+        const catMatch = state.selectedCategory === "all" || item.category === state.selectedCategory;
+        const tierMatch = state.selectedTier === "all" || item.tier === state.selectedTier;
+        return catMatch && tierMatch;
+      });
+
+      // 2. كلمات إضافية من نفس مستوى المفردات في بقية التصنيفات عند الحاجة لإكمال العدد
+      let tierExpandedPool = VOCABULARY_BANK.filter(item => {
+        const tierMatch = state.selectedTier === "all" || item.tier === state.selectedTier;
+        return tierMatch && !primaryPool.includes(item);
+      });
+
+      // 3. بقية القاموس الكامل لضمان عدم حدوث أي نقص مهما كان العدد كبيراً (مثل 300 أو 600)
+      let remainingAllPool = VOCABULARY_BANK.filter(
+        item => !primaryPool.includes(item) && !tierExpandedPool.includes(item)
+      );
+
+      const selectedEntries = [];
+
+      function pullFromPool(sourcePool, needed) {
+        if (needed <= 0 || sourcePool.length === 0) return;
+        const fresh = shuffleArray(sourcePool.filter(item => !state.usedWordKeys.has(item.word)));
+        const used = shuffleArray(sourcePool.filter(item => state.usedWordKeys.has(item.word)));
+        const ordered = [...fresh, ...used];
+
+        let idx = 0;
+        while (selectedEntries.length < targetCount && ordered.length > 0) {
+          const candidate = ordered[idx % ordered.length];
+          selectedEntries.push(candidate);
+          state.usedWordKeys.add(candidate.word);
+          idx += 1;
+          // إذا استنفدنا كل عناصر هذه المجموعة ننتقل للمجموعة التالية قبل التكرار
+          if (idx >= ordered.length) break;
+        }
+      }
+
+      pullFromPool(primaryPool, targetCount - selectedEntries.length);
+      pullFromPool(tierExpandedPool, targetCount - selectedEntries.length);
+      pullFromPool(remainingAllPool, targetCount - selectedEntries.length);
+
+      // في حال طلب اللاعب عدداً يفوق إجمالي الكلمات الفريدة المتاحة، نكمل بتوزيع متوازن ومتجدد المواقع
+      while (selectedEntries.length < targetCount && VOCABULARY_BANK.length > 0) {
+        const batch = shuffleArray(VOCABULARY_BANK);
+        for (let i = 0; i < batch.length && selectedEntries.length < targetCount; i++) {
+          selectedEntries.push(batch[i]);
+        }
+      }
+
+      state.questions = selectedEntries.map(entry => createQuestionObject(entry, missingCount));
+      state.currentQuestionIndex = 0;
+      state.totalWordsPresented += state.questions.length;
+    }
+
+    /**
+     * إدارة المؤقت الزمني لكل سؤال على حدة
+     */
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function formatSeconds(sec) {
+      const mins = Math.floor(sec / 60);
+      const rem = sec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function getQuestionTimerDuration() {
+      const missingCount = state.levelsQueue[state.currentLevelQueueIndex];
+      if (state.mode === "default") {
+        // دقيقة ونصف (90 ثانية) لمستوى سهل ومتوسط، ودقيقتان (120 ثانية) لمستوى صعب
+        return missingCount === 3 ? 120 : 90;
+      }
+      return state.customTimerSeconds;
+    }
+
+    function startQuestionTimer() {
+      stopTimer();
+      const duration = getQuestionTimerDuration();
+      const timerBox = document.getElementById("timerBox");
+      const timerDisplay = document.getElementById("timerDisplay");
+      const q = state.questions[state.currentQuestionIndex];
+
+      if (!duration || duration <= 0) {
+        timerBox.classList.add("hidden");
+        return;
+      }
+
+      timerBox.classList.remove("hidden");
+
+      // إذا كان السؤال الحالي قد اكتمل مسبقاً أو انتهى وقته مسبقاً، نوقف العد التنازلي له
+      if (!q || q.isMeaningCompleted || q.revealedByTimeout) {
+        timerDisplay.textContent = q && q.revealedByTimeout ? "00:00" : formatSeconds(duration);
+        return;
+      }
+
+      // بدء العد التنازلي من البداية لهذا السؤال
+      state.timeRemaining = duration;
+      timerDisplay.textContent = formatSeconds(state.timeRemaining);
+
+      state.timerInterval = setInterval(() => {
+        state.timeRemaining -= 1;
+        if (state.timeRemaining <= 0) {
+          state.timeRemaining = 0;
+          timerDisplay.textContent = "00:00";
+          stopTimer();
+          handleQuestionTimeout();
+        } else {
+          timerDisplay.textContent = formatSeconds(state.timeRemaining);
+        }
+      }, 1000);
+    }
+
+    /**
+     * عند انتهاء الوقت للسؤال الحالي: إظهار الإجابة الصحيحة لهذا السؤال وإيقاف المؤقت حتى الانتقال لسؤال آخر
+     */
+    function handleQuestionTimeout() {
+      const q = state.questions[state.currentQuestionIndex];
+      if (!q) return;
+
+      if (!q.isWordCompleted) {
+        q.missingIndices.forEach(idx => {
+          q.filledLetters[idx] = q.entry.word[idx];
+        });
+        q.isWordCompleted = true;
+        q.revealedByTimeout = true;
+      }
+      if (!q.isMeaningCompleted) {
+        q.isMeaningCompleted = true;
+        q.revealedByTimeout = true;
+      }
+      q.helpOpen = false;
+      renderCurrentQuestion();
+    }
+
+    /**
+     * الانتقال إلى سؤال محدد مع إعادة ضبط المؤقت له
+     */
+    function goToQuestion(newIndex) {
+      if (newIndex < 0 || newIndex >= state.questions.length) return;
+      state.currentQuestionIndex = newIndex;
+      renderCurrentQuestion();
+      startQuestionTimer();
+    }
+
+    /**
+     * بدء جلسة لعب جديدة
+     */
+    function startGameSession(mode) {
+      state.mode = mode;
+      state.spellingMistakes = {};
+      state.meaningMistakes = {};
+      state.totalWordsPresented = 0;
+      state.usedWordKeys.clear();
+      state.currentLevelQueueIndex = 0;
+
+      if (mode === "default") {
+        state.levelsQueue = [1, 2, 3];
+        state.questionsPerLevel = 50;
+        state.selectedCategory = "all";
+        state.selectedTier = "all";
+      } else {
+        const levelVal = document.getElementById("selectLevelMode").value;
+        state.levelsQueue = levelVal === "progression" ? [1, 2, 3] : [Number(levelVal)];
+        state.customTimerSeconds = Number(document.getElementById("selectTimer").value);
+        state.selectedCategory = document.getElementById("selectCategory").value;
+        state.selectedTier = document.getElementById("selectTier").value;
+        state.questionsPerLevel = Number(document.getElementById("selectedCountInput").value) || 50;
+      }
+
+      loadCurrentLevel();
+    }
+
+    function loadCurrentLevel() {
+      buildQuestionsForCurrentLevel();
+      showScreen("game");
+      renderCurrentQuestion();
+      startQuestionTimer();
+    }
+
+    /**
+     * تسجيل الأخطاء في العمودين المنفصلين
+     */
+    function recordSpellingMistake(word) {
+      if (!state.spellingMistakes[word]) {
+        state.spellingMistakes[word] = { word, count: 0 };
+      }
+      state.spellingMistakes[word].count += 1;
+    }
+
+    function recordMeaningMistake(entry) {
+      if (!state.meaningMistakes[entry.word]) {
+        state.meaningMistakes[entry.word] = {
+          word: entry.word,
+          meaningAr: entry.meaningAr,
+          count: 0
+        };
+      }
+      state.meaningMistakes[entry.word].count += 1;
+    }
+
+    /**
+     * النطق الصوتي التلقائي عبر المتصفح بعد إكمال الكلمة
+     */
+    function speakWord(wordText) {
+      const notice = document.getElementById("speechNotice");
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        notice.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(wordText);
+        utterance.lang = "en-US";
+        utterance.rate = 0.9;
+        utterance.onerror = () => {
+          notice.classList.remove("hidden");
+        };
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        notice.classList.remove("hidden");
+      }
+    }
+
+    /**
+     * عرض السؤال الحالي بكل تفاصيله
+     */
+    function renderCurrentQuestion() {
+      const q = state.questions[state.currentQuestionIndex];
+      const missingCount = state.levelsQueue[state.currentLevelQueueIndex];
+
+      // تحديث الشريط العلوي
+      document.getElementById("badgeLevel").textContent = LEVEL_LABELS[missingCount];
+      document.getElementById("badgeCategory").textContent =
+        state.selectedCategory === "all" ? `تصنيف: ${q.entry.category}` : state.selectedCategory;
+      document.getElementById("badgeProgress").textContent =
+        `السؤال ${state.currentQuestionIndex + 1} من ${state.questions.length}`;
+
+      // تنبيه انتهاء الوقت للسؤال الحالي
+      const timeUpBanner = document.getElementById("timeUpBanner");
+      if (q.revealedByTimeout) {
+        timeUpBanner.classList.remove("hidden");
+      } else {
+        timeUpBanner.classList.add("hidden");
+      }
+
+      // الأسهم الجانبية للتنقل الدائم
+      const btnPrev = document.getElementById("btnPrevQuestion");
+      const btnNext = document.getElementById("btnNextQuestion");
+      btnPrev.disabled = state.currentQuestionIndex === 0;
+      btnNext.disabled = state.currentQuestionIndex === state.questions.length - 1;
+
+      // التعريف ونوع الكلمة بالإنجليزي من البداية
+      document.getElementById("wordPosEn").textContent = q.entry.posEn;
+      document.getElementById("wordDefEn").textContent = q.entry.defEn;
+
+      // زر المساعدة وزر النطق
+      const btnHelp = document.getElementById("btnHelp");
+      const btnSpeak = document.getElementById("btnSpeak");
+      const speechNotice = document.getElementById("speechNotice");
+      speechNotice.classList.add("hidden");
+
+      if (q.isWordCompleted) {
+        btnHelp.classList.add("hidden");
+        btnSpeak.classList.remove("hidden");
+      } else {
+        btnHelp.classList.remove("hidden");
+        btnSpeak.classList.add("hidden");
+      }
+
+      // رسم خانات حروف الكلمة
+      const wordContainer = document.getElementById("wordSlotsContainer");
+      wordContainer.innerHTML = "";
+      const chars = q.entry.word.split("");
+
+      chars.forEach((ch, idx) => {
+        const isMissing = q.missingIndices.includes(idx);
+        const slot = document.createElement("button");
+        slot.type = "button";
+        slot.className = "letter-slot";
+
+        if (!isMissing) {
+          slot.textContent = ch;
+          slot.disabled = true;
+          slot.setAttribute("aria-label", `حرف ${ch}`);
+        } else {
+          const filled = q.filledLetters[idx];
+          if (filled) {
+            slot.textContent = filled;
+            slot.classList.add(q.revealedByTimeout ? "letter-slot-revealed" : "letter-slot-solved");
+            slot.disabled = true;
+          } else {
+            slot.textContent = "_";
+            slot.classList.add("letter-slot-missing");
+            if (q.activeSlotIndex === idx) {
+              slot.classList.add("letter-slot-active");
+            }
+            slot.setAttribute("aria-label", `خانة حرف ناقص رقم ${idx + 1}`);
+            slot.addEventListener("click", () => {
+              q.activeSlotIndex = idx;
+              q.helpOpen = false;
+              renderCurrentQuestion();
+            });
+          }
+        }
+        wordContainer.appendChild(slot);
+      });
+
+      // صندوق المساعدة (3 أو 4 حروف من بينها الصحيح)
+      const helpBox = document.getElementById("helpBox");
+      const helpContainer = document.getElementById("helpLettersContainer");
+      if (q.helpOpen && !q.isWordCompleted) {
+        helpBox.classList.remove("hidden");
+        helpContainer.innerHTML = "";
+        q.helpOptions.forEach(letter => {
+          const hBtn = document.createElement("button");
+          hBtn.type = "button";
+          hBtn.className = "btn-primary rounded-xl px-5 py-2.5 text-xl font-bold min-w-[54px] min-h-[50px]";
+          hBtn.textContent = letter;
+          hBtn.addEventListener("click", () => handleLetterAttempt(letter, null));
+          helpContainer.appendChild(hBtn);
+        });
+      } else {
+        helpBox.classList.add("hidden");
+      }
+
+      // لوحة الحروف القابلة للضغط
+      const choicesSection = document.getElementById("letterChoicesSection");
+      const choicesContainer = document.getElementById("letterChoicesContainer");
+      const spellingFeedback = document.getElementById("spellingFeedback");
+
+      if (q.isWordCompleted) {
+        choicesSection.classList.add("hidden");
+      } else {
+        choicesSection.classList.remove("hidden");
+        choicesContainer.innerHTML = "";
+        q.choiceLetters.forEach((letter, tileIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isUsed = q.usedTileIndices.includes(tileIdx);
+          btn.className = "btn-butter rounded-2xl px-5 py-3 text-2xl font-bold min-w-[58px] min-h-[56px] disabled:opacity-35";
+          btn.textContent = letter;
+          btn.disabled = isUsed;
+          btn.addEventListener("click", () => handleLetterAttempt(letter, tileIdx, btn));
+          choicesContainer.appendChild(btn);
+        });
+      }
+
+      // قسم تخمين المعنى العربي بعد إكمال الكلمة
+      const meaningSection = document.getElementById("meaningSection");
+      const meaningContainer = document.getElementById("meaningChoicesContainer");
+      const meaningFeedback = document.getElementById("meaningFeedback");
+      const arabicBox = document.getElementById("arabicExplanationBox");
+
+      if (!q.isWordCompleted) {
+        meaningSection.classList.add("hidden");
+      } else {
+        meaningSection.classList.remove("hidden");
+        meaningContainer.innerHTML = "";
+
+        q.meaningOptions.forEach(optionText => {
+          const mBtn = document.createElement("button");
+          mBtn.type = "button";
+          const isCorrectOption = optionText === q.entry.meaningAr;
+          const wasWronglyPicked = q.wrongMeaningPicked.has(optionText);
+
+          let styleClass = "w-full text-right rounded-2xl px-5 py-3.5 text-lg sm:text-xl font-bold min-h-[54px] border-2 border-black transition ";
+          if (q.isMeaningCompleted && isCorrectOption) {
+            styleClass += "bg-[#4E6813] text-[#F0E7DA]";
+          } else if (wasWronglyPicked) {
+            styleClass += "bg-[#74070E]/20 border-[#74070E] opacity-75";
+          } else {
+            styleClass += "bg-[#F0E7DA] hover:bg-[#FFEDA8]";
+          }
+
+          mBtn.className = styleClass;
+          mBtn.textContent = optionText;
+          mBtn.disabled = q.isMeaningCompleted || wasWronglyPicked;
+          mBtn.addEventListener("click", () => handleMeaningAttempt(optionText, mBtn));
+          meaningContainer.appendChild(mBtn);
+        });
+
+        if (q.isMeaningCompleted) {
+          meaningFeedback.textContent = q.revealedByTimeout
+            ? "تم عرض المعنى الصحيح لانتهاء الوقت."
+            : "إجابة صحيحة، أحسنت.";
+          arabicBox.classList.remove("hidden");
+          document.getElementById("wordPosAr").textContent = q.entry.posAr;
+          document.getElementById("wordMeaningAr").textContent = q.entry.meaningAr;
+          document.getElementById("wordDefAr").textContent = q.entry.defAr;
+        } else {
+          arabicBox.classList.add("hidden");
+          if (q.wrongMeaningPicked.size > 0) {
+            meaningFeedback.textContent = "اختيار غير صحيح، حاولي مرة أخرى للوصول للمعنى الصحيح.";
+          } else {
+            meaningFeedback.textContent = "اختاري المعنى العربي الصحيح للكلمة:";
+          }
+        }
+      }
+
+      // تحديث عداد الكلمات المكتملة وزر المتابعة السفلي
+      const completedCount = state.questions.filter(item => item.isMeaningCompleted).length;
+      document.getElementById("levelSolvedCounter").textContent =
+        `${completedCount} من ${state.questions.length}`;
+
+      const btnBottomNext = document.getElementById("btnNextQuestionOrLevel");
+      const allDone = completedCount === state.questions.length;
+      const hasMoreLevels = state.currentLevelQueueIndex < state.levelsQueue.length - 1;
+
+      if (allDone) {
+        btnBottomNext.textContent = hasMoreLevels
+          ? "الانتقال إلى المستوى التالي"
+          : "إنهاء وعرض ملخص الأخطاء";
+      } else if (state.currentQuestionIndex < state.questions.length - 1) {
+        btnBottomNext.textContent = "السؤال التالي";
+      } else {
+        btnBottomNext.textContent = "العودة لأول سؤال غير مكتمل";
+      }
+    }
+
+    /**
+     * معالجة محاولة اختيار حرف لإكمال الكلمة
+     */
+    function handleLetterAttempt(selectedLetter, tileIdx, btnElement) {
+      const q = state.questions[state.currentQuestionIndex];
+      if (q.isWordCompleted) return;
+
+      // تحديد الخانة المستهدفة
+      let targetIdx = q.activeSlotIndex;
+      if (targetIdx === null || q.filledLetters[targetIdx]) {
+        targetIdx = q.missingIndices.find(idx => !q.filledLetters[idx]);
+      }
+      if (targetIdx === undefined) return;
+
+      const expectedLetter = q.entry.word[targetIdx];
+      const spellingFeedback = document.getElementById("spellingFeedback");
+
+      if (selectedLetter.toLowerCase() === expectedLetter.toLowerCase()) {
+        // الحرف صحيح (نحافظ على حالة الحرف الأصلية في الكلمة)
+        q.filledLetters[targetIdx] = expectedLetter;
+        if (tileIdx !== null) {
+          q.usedTileIndices.push(tileIdx);
+        }
+        q.helpOpen = false;
+        spellingFeedback.textContent = "حرف صحيح";
+
+        // الانتقال للخانة الناقصة التالية إن وجدت
+        const nextMissing = q.missingIndices.find(idx => !q.filledLetters[idx]);
+        if (nextMissing !== undefined) {
+          q.activeSlotIndex = nextMissing;
+        } else {
+          q.activeSlotIndex = null;
+          q.isWordCompleted = true;
+          spellingFeedback.textContent = "";
+        }
+        renderCurrentQuestion();
+      } else {
+        // الحرف خاطئ: تسجيل خطأ السبيلنق والسماح بالمحاولة مجدداً
+        recordSpellingMistake(q.entry.word);
+        spellingFeedback.textContent = "حرف غير مناسب، جربي حرفاً آخر";
+        if (btnElement) {
+          btnElement.classList.add("animate-shake", "border-[#74070E]");
+          setTimeout(() => {
+            btnElement.classList.remove("animate-shake");
+          }, 420);
+        }
+      }
+    }
+
+    /**
+     * فتح صندوق المساعدة بـ 4 حروف من بينها الحرف الصحيح للخانة النشطة
+     */
+    function openHelpForCurrentSlot() {
+      const q = state.questions[state.currentQuestionIndex];
+      if (q.isWordCompleted) return;
+
+      let targetIdx = q.activeSlotIndex;
+      if (targetIdx === null || q.filledLetters[targetIdx]) {
+        targetIdx = q.missingIndices.find(idx => !q.filledLetters[idx]);
+        q.activeSlotIndex = targetIdx;
+      }
+      if (targetIdx === undefined) return;
+
+      const correctChar = q.entry.word[targetIdx].toLowerCase();
+      const alphabet = "abcdefghijklmnopqrstuvwxyz".split("").filter(c => c !== correctChar);
+      const distractors = shuffleArray(alphabet).slice(0, 3);
+
+      q.helpOptions = shuffleArray([correctChar, ...distractors]);
+      q.helpOpen = true;
+      renderCurrentQuestion();
+    }
+
+    /**
+     * معالجة تخمين المعنى العربي
+     */
+    function handleMeaningAttempt(chosenMeaning, btnElement) {
+      const q = state.questions[state.currentQuestionIndex];
+      if (!q.isWordCompleted || q.isMeaningCompleted) return;
+
+      if (chosenMeaning === q.entry.meaningAr) {
+        q.isMeaningCompleted = true;
+        stopTimer();
+        renderCurrentQuestion();
+      } else {
+        q.wrongMeaningPicked.add(chosenMeaning);
+        recordMeaningMistake(q.entry);
+        if (btnElement) {
+          btnElement.classList.add("animate-shake");
+        }
+        renderCurrentQuestion();
+      }
+    }
+
+    /**
+     * الانتقال بين المستويات أو عرض ملخص النهاية
+     */
+    function advanceAfterLevel() {
+      stopTimer();
+      const hasMoreLevels = state.currentLevelQueueIndex < state.levelsQueue.length - 1;
+
+      if (hasMoreLevels) {
+        const finishedLevelNum = state.levelsQueue[state.currentLevelQueueIndex];
+        const nextLevelNum = state.levelsQueue[state.currentLevelQueueIndex + 1];
+        document.getElementById("transitionTitle").textContent =
+          `أحسنت، أنهيت مستوى ${LEVEL_LABELS[finishedLevelNum]}`;
+        document.getElementById("transitionDesc").textContent =
+          `المرحلة القادمة هي مستوى ${LEVEL_LABELS[nextLevelNum]}. استعدي لبدء التحدي الجديد.`;
+        showScreen("transition");
+      } else {
+        renderFinalSummary();
+      }
+    }
+
+    /**
+     * عرض شاشة الملخص النهائي بعمودي الأخطاء المنفصلين
+     */
+    function renderFinalSummary() {
+      stopTimer();
+      const spellingItems = Object.values(state.spellingMistakes);
+      const meaningItems = Object.values(state.meaningMistakes);
+
+      const totalSpellingErrors = spellingItems.reduce((sum, item) => sum + item.count, 0);
+      const totalMeaningErrors = meaningItems.reduce((sum, item) => sum + item.count, 0);
+
+      document.getElementById("summaryTotalWords").textContent =
+        `إجمالي الكلمات في الجلسة: ${state.totalWordsPresented}`;
+      document.getElementById("summarySpellingCount").textContent =
+        `مجموع أخطاء الحروف: ${totalSpellingErrors}`;
+      document.getElementById("summaryMeaningCount").textContent =
+        `مجموع أخطاء المعاني: ${totalMeaningErrors}`;
+
+      // تعبئة عمود أخطاء الحروف (السبيلنق)
+      const spellingListEl = document.getElementById("spellingMistakesList");
+      spellingListEl.innerHTML = "";
+      if (spellingItems.length === 0) {
+        spellingListEl.innerHTML = `
+          <div class="bg-[#F0E7DA] border-2 border-[#4E6813] rounded-2xl p-4 text-center text-lg font-bold">
+            ممتاز، لم تسجل أي أخطاء في تهجئة الحروف.
+          </div>
+        `;
+      } else {
+        spellingItems.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "bg-[#F0E7DA] border-2 border-black rounded-2xl p-3.5 flex items-center justify-between gap-3";
+          row.innerHTML = `
+            <span dir="ltr" class="text-xl font-bold">${item.word}</span>
+            <span class="bg-[#74070E] text-[#F0E7DA] rounded-xl px-3 py-1 text-base font-bold">
+              عدد المحاولات الخاطئة: ${item.count}
+            </span>
+          `;
+          spellingListEl.appendChild(row);
+        });
+      }
+
+      // تعبئة عمود أخطاء المعنى
+      const meaningListEl = document.getElementById("meaningMistakesList");
+      meaningListEl.innerHTML = "";
+      if (meaningItems.length === 0) {
+        meaningListEl.innerHTML = `
+          <div class="bg-[#F0E7DA] border-2 border-[#4E6813] rounded-2xl p-4 text-center text-lg font-bold">
+            رائع، لم تسجل أي أخطاء في تخمين المعاني العربية.
+          </div>
+        `;
+      } else {
+        meaningItems.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "bg-[#F0E7DA] border-2 border-black rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2";
+          row.innerHTML = `
+            <div>
+              <span dir="ltr" class="text-xl font-bold block">${item.word}</span>
+              <span class="text-base font-bold">المعنى الصحيح: ${item.meaningAr}</span>
+            </div>
+            <span class="bg-[#74070E] text-[#F0E7DA] rounded-xl px-3 py-1 text-base font-bold">
+              أخطاء التخمين: ${item.count}
+            </span>
+          `;
+          meaningListEl.appendChild(row);
+        });
+      }
+
+      showScreen("summary");
+    }
+
+    // ربط الأحداث للأزرار
+    document.querySelectorAll(".count-choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".count-choice-btn").forEach(b => {
+          b.classList.remove("bg-[#B0A6DF]");
+          b.classList.add("bg-white", "hover:bg-[#FFEDA8]");
+        });
+        btn.classList.remove("bg-white", "hover:bg-[#FFEDA8]");
+        btn.classList.add("bg-[#B0A6DF]");
+        document.getElementById("selectedCountInput").value = btn.dataset.count;
+      });
+    });
+
+    document.getElementById("btnStartDefault").addEventListener("click", () => {
+      startGameSession("default");
+    });
+
+    document.getElementById("btnStartCustom").addEventListener("click", () => {
+      startGameSession("custom");
+    });
+
+    document.getElementById("btnHelp").addEventListener("click", openHelpForCurrentSlot);
+    document.getElementById("btnCloseHelp").addEventListener("click", () => {
+      const q = state.questions[state.currentQuestionIndex];
+      q.helpOpen = false;
+      renderCurrentQuestion();
+    });
+
+    document.getElementById("btnSpeak").addEventListener("click", () => {
+      const q = state.questions[state.currentQuestionIndex];
+      speakWord(q.entry.word);
+    });
+
+    // أسهم التنقل الجانبية مع إعادة ضبط المؤقت لكل سؤال
+    document.getElementById("btnPrevQuestion").addEventListener("click", () => {
+      if (state.currentQuestionIndex > 0) {
+        goToQuestion(state.currentQuestionIndex - 1);
+      }
+    });
+
+    document.getElementById("btnNextQuestion").addEventListener("click", () => {
+      if (state.currentQuestionIndex < state.questions.length - 1) {
+        goToQuestion(state.currentQuestionIndex + 1);
+      }
+    });
+
+    // زر المتابعة السفلي
+    document.getElementById("btnNextQuestionOrLevel").addEventListener("click", () => {
+      const completedCount = state.questions.filter(item => item.isMeaningCompleted).length;
+      const allDone = completedCount === state.questions.length;
+
+      if (allDone) {
+        advanceAfterLevel();
+      } else if (state.currentQuestionIndex < state.questions.length - 1) {
+        goToQuestion(state.currentQuestionIndex + 1);
+      } else {
+        const firstIncomplete = state.questions.findIndex(item => !item.isMeaningCompleted);
+        if (firstIncomplete !== -1) {
+          goToQuestion(firstIncomplete);
+        }
+      }
+    });
+
+    document.getElementById("btnContinueNextLevel").addEventListener("click", () => {
+      state.currentLevelQueueIndex += 1;
+      loadCurrentLevel();
+    });
+
+    // أزرار الشريط العلوي مع نوافذ التأكيد
+    document.getElementById("btnNavHome").addEventListener("click", () => {
+      openConfirmModal(
+        "العودة إلى القائمة الرئيسية",
+        "هل أنت متأكدة من رغبتك في العودة إلى القائمة الرئيسية؟ سيتم إنهاء الجلسة الحالية.",
+        () => {
+          stopTimer();
+          showScreen("home");
+        }
+      );
+    });
+
+    document.getElementById("btnNavRestart").addEventListener("click", () => {
+      openConfirmModal(
+        "إعادة اللعبة",
+        "هل أنت متأكدة من رغبتك في إعادة اللعبة من البداية بنفس الإعدادات؟",
+        () => {
+          stopTimer();
+          startGameSession(state.mode);
+        }
+      );
+    });
+
+    document.getElementById("btnNavExit").addEventListener("click", () => {
+      openConfirmModal(
+        "تأكيد الخروج",
+        "هل أنت متأكدة من رغبتك في الخروج من اللعبة؟",
+        () => {
+          stopTimer();
+          showScreen("exited");
+        }
+      );
+    });
+
+    document.getElementById("btnConfirmYes").addEventListener("click", () => {
+      const action = state.pendingConfirmAction;
+      closeConfirmModal();
+      if (typeof action === "function") {
+        action();
+      }
+    });
+
+    document.getElementById("btnConfirmNo").addEventListener("click", closeConfirmModal);
+
+    // أزرار شاشة الملخص وشاشة الخروج
+    document.getElementById("btnSummaryRestart").addEventListener("click", () => {
+      startGameSession(state.mode);
+    });
+
+    document.getElementById("btnSummaryHome").addEventListener("click", () => {
+      showScreen("home");
+    });
+
+    document.getElementById("btnReturnFromExit").addEventListener("click", () => {
+      showScreen("home");
+    });
+
+    // دعم التنقل بالأسهم من ريموت التلفزيون أو لوحة المفاتيح
+    document.addEventListener("keydown", (e) => {
+      if (screens.game.classList.contains("hidden")) return;
+      if (!document.getElementById("confirmModal").classList.contains("hidden")) return;
+
+      if (e.key === "ArrowRight") {
+        if (state.currentQuestionIndex > 0) {
+          goToQuestion(state.currentQuestionIndex - 1);
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (state.currentQuestionIndex < state.questions.length - 1) {
+          goToQuestion(state.currentQuestionIndex + 1);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
