@@ -235,8 +235,20 @@
   <!-- الحاوية الرئيسية للتطبيق -->
   <div id="app" class="relative z-10 min-h-screen flex flex-col">
 
+    <!-- شريط تبديل اللغة العلوي -->
+    <div class="w-full max-w-6xl mx-auto px-3 pt-3 sm:px-6 flex justify-end">
+      <div class="inline-flex items-center bg-[#FFEDA8] border-2 border-black rounded-2xl p-1 shadow-sm" role="group" aria-label="اختيار اللغة">
+        <button id="btnLangAr" type="button" class="rounded-xl px-4 py-1.5 text-sm sm:text-base font-bold bg-[#B0A6DF] border border-black transition">
+          عربي
+        </button>
+        <button id="btnLangEn" type="button" class="rounded-xl px-4 py-1.5 text-sm sm:text-base font-bold transition">
+          English
+        </button>
+      </div>
+    </div>
+
     <!-- الشريط العلوي أثناء اللعب -->
-    <header id="gameTopBar" class="hidden w-full bg-[#FFEDA8] border-b-2 border-black px-3 py-3 sm:px-6 shadow-sm">
+    <header id="gameTopBar" class="hidden w-full bg-[#FFEDA8] border-b-2 border-black px-3 py-3 sm:px-6 mt-2 shadow-sm">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
         <!-- أزرار التحكم الأساسية -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -244,7 +256,7 @@
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
             </svg>
-            <span>القائمة الرئيسية</span>
+            <span id="txtNavHome">القائمة الرئيسية</span>
           </button>
 
           <button id="btnNavRestart" type="button" class="btn-dill-outline rounded-xl px-4 py-2.5 text-base sm:text-lg font-bold min-h-[48px] flex items-center gap-2">
@@ -252,7 +264,7 @@
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
               <polyline points="3 3 3 8 8 8" />
             </svg>
-            <span>إعادة اللعبة</span>
+            <span id="txtNavRestart">إعادة اللعبة</span>
           </button>
 
           <button id="btnNavExit" type="button" class="btn-cherry-outline rounded-xl px-4 py-2.5 text-base sm:text-lg font-bold min-h-[48px] flex items-center gap-2">
@@ -261,7 +273,7 @@
               <polyline points="16 17 21 12 16 7" />
               <line x1="21" y1="12" x2="9" y2="12" />
             </svg>
-            <span>خروج</span>
+            <span id="txtNavExit">خروج</span>
           </button>
         </div>
 
@@ -298,12 +310,12 @@
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#000000">
               <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
             </svg>
-            <span>منصة تعلم المفردات الإنجليزية والعربية</span>
+            <span id="txtHomeBadge">منصة تعلم المفردات الإنجليزية والعربية</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+          <h1 id="txtHomeTitle" class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
             لعبة إكمال الكلمات الإنجليزية وتخمين معانيها
           </h1>
-          <p class="text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed">
+          <p id="txtHomeSubtitle" class="text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed">
             أكملي الحروف الناقصة في الكلمة الإنجليزية بالاستعانة بنوعها وتعريفها، ثم استمعي لنطقها وخمني معناها العربي الدقيق مع بيان نوعها وتعريفها.
           </p>
         </div>
@@ -313,28 +325,28 @@
           <div class="lg:col-span-5 bg-[#B0A6DF] border-2 border-black rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-sm">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
-                <h2 class="text-2xl sm:text-3xl font-bold">الوضع الافتراضي السريع</h2>
-                <span class="bg-[#FFEDA8] border-2 border-black rounded-xl px-3 py-1 text-sm font-bold">موصى به</span>
+                <h2 id="txtDefaultTitle" class="text-2xl sm:text-3xl font-bold">الوضع الافتراضي السريع</h2>
+                <span id="txtDefaultBadge" class="bg-[#FFEDA8] border-2 border-black rounded-xl px-3 py-1 text-sm font-bold">موصى به</span>
               </div>
-              <p class="text-base sm:text-lg leading-relaxed">
+              <p id="txtDefaultDesc" class="text-base sm:text-lg leading-relaxed">
                 ابدئي مباشرة برحلة متدرجة تجمع كل التخصصات وتنتقل بك تلقائياً عبر المستويات الثلاثة (50 سؤالاً في كل مستوى):
               </p>
               <ul class="space-y-2.5 text-base sm:text-lg bg-[#F0E7DA] border-2 border-black rounded-2xl p-4">
                 <li class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#4E6813] inline-block"></span>
-                  <span><strong>سهل:</strong> 50 سؤالاً (دقيقة ونصف لكل سؤال)</span>
+                  <span id="txtDefaultItem1"><strong>سهل:</strong> 50 سؤالاً (دقيقة ونصف لكل سؤال)</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#4E6813] inline-block"></span>
-                  <span><strong>متوسط:</strong> 50 سؤالاً (دقيقة ونصف لكل سؤال)</span>
+                  <span id="txtDefaultItem2"><strong>متوسط:</strong> 50 سؤالاً (دقيقة ونصف لكل سؤال)</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#74070E] inline-block"></span>
-                  <span><strong>صعب:</strong> 50 سؤالاً (دقيقتان لكل سؤال)</span>
+                  <span id="txtDefaultItem3"><strong>صعب:</strong> 50 سؤالاً (دقيقتان لكل سؤال)</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-black inline-block"></span>
-                  <span><strong>التصنيفات:</strong> متنوعة وعشوائية من جميع المجالات</span>
+                  <span id="txtDefaultItem4"><strong>التصنيفات:</strong> متنوعة وعشوائية من جميع المجالات</span>
                 </li>
               </ul>
             </div>
@@ -348,14 +360,14 @@
           <div class="lg:col-span-7 bg-[#F0E7DA] border-2 border-black rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-sm">
             <div class="space-y-5">
               <div class="flex items-center justify-between border-b-2 border-black pb-3">
-                <h2 class="text-2xl sm:text-3xl font-bold">تخصيص إعدادات اللعبة</h2>
-                <span class="text-sm sm:text-base font-bold bg-[#FFEDA8] border border-black rounded-xl px-3 py-1">اختيار حر</span>
+                <h2 id="txtCustomTitle" class="text-2xl sm:text-3xl font-bold">تخصيص إعدادات اللعبة</h2>
+                <span id="txtCustomBadge" class="text-sm sm:text-base font-bold bg-[#FFEDA8] border border-black rounded-xl px-3 py-1">اختيار حر</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- اختيار المستوى -->
                 <div class="space-y-1.5">
-                  <label for="selectLevelMode" class="block text-lg font-bold">المستوى المطلوب:</label>
+                  <label id="lblLevelMode" for="selectLevelMode" class="block text-lg font-bold">المستوى المطلوب:</label>
                   <select id="selectLevelMode" class="w-full bg-white border-2 border-black rounded-xl px-4 py-3 text-base sm:text-lg font-bold min-h-[52px]">
                     <option value="progression">تدرج كامل</option>
                     <option value="1">سهل</option>
@@ -366,7 +378,7 @@
 
                 <!-- اختيار المؤقت -->
                 <div class="space-y-1.5">
-                  <label for="selectTimer" class="block text-lg font-bold">مؤقت السؤال:</label>
+                  <label id="lblTimer" for="selectTimer" class="block text-lg font-bold">مؤقت السؤال:</label>
                   <select id="selectTimer" class="w-full bg-white border-2 border-black rounded-xl px-4 py-3 text-base sm:text-lg font-bold min-h-[52px]">
                     <option value="0">بدون مؤقت</option>
                     <option value="90" selected>دقيقة ونصف</option>
@@ -377,7 +389,7 @@
 
                 <!-- اختيار التصنيف -->
                 <div class="space-y-1.5">
-                  <label for="selectCategory" class="block text-lg font-bold">التصنيف المعرفي:</label>
+                  <label id="lblCategory" for="selectCategory" class="block text-lg font-bold">التصنيف المعرفي:</label>
                   <select id="selectCategory" class="w-full bg-white border-2 border-black rounded-xl px-4 py-3 text-base sm:text-lg font-bold min-h-[52px]">
                     <option value="all">جميع التصنيفات</option>
                     <option value="الحياة اليومية والمنزل">الحياة اليومية والمنزل</option>
@@ -395,7 +407,7 @@
 
                 <!-- اختيار درجة الصعوبة اللغوية -->
                 <div class="space-y-1.5">
-                  <label for="selectTier" class="block text-lg font-bold">مستوى المفردات:</label>
+                  <label id="lblTier" for="selectTier" class="block text-lg font-bold">مستوى المفردات:</label>
                   <select id="selectTier" class="w-full bg-white border-2 border-black rounded-xl px-4 py-3 text-base sm:text-lg font-bold min-h-[52px]">
                     <option value="all">الكل</option>
                     <option value="intermediate">متوسط</option>
@@ -406,8 +418,8 @@
 
               <!-- عدد الأسئلة في كل مستوى -->
               <div class="space-y-2">
-                <span class="block text-lg font-bold">عدد الأسئلة في كل مستوى:</span>
-                <div id="questionCountOptions" class="grid grid-cols-2 sm:grid-cols-4 gap-3" role="radiogroup" aria-label="عدد الأسئلة في كل مستوى">
+                <span id="lblQuestionCount" class="block text-lg font-bold">عدد الأسئلة في كل مستوى:</span>
+                <div id="questionCountOptions" class="grid grid-cols-2 sm:grid-cols-4 gap-3" role="radiogroup">
                   <button type="button" data-count="50" class="count-choice-btn bg-[#B0A6DF] border-2 border-black rounded-xl py-3 px-4 text-lg sm:text-xl font-bold min-h-[52px] transition">
                     50 سؤالاً
                   </button>
@@ -436,13 +448,13 @@
       <section id="screenGame" class="hidden w-full">
         <div class="flex items-stretch gap-2 sm:gap-4">
 
-          <!-- السهم الأيمن للتنقل للسؤال السابق -->
+          <!-- السهم الأول للتنقل للسؤال السابق -->
           <div class="flex items-center">
             <button id="btnPrevQuestion" type="button" aria-label="السؤال السابق" class="btn-butter rounded-2xl p-3 sm:p-4 min-h-[72px] sm:min-h-[96px] flex flex-col items-center justify-center gap-1 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
-              <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <svg id="iconPrevArrow" class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
-              <span class="text-xs sm:text-sm font-bold">السابق</span>
+              <span id="txtPrevBtn" class="text-xs sm:text-sm font-bold">السابق</span>
             </button>
           </div>
 
@@ -451,8 +463,8 @@
 
             <!-- تنبيه انتهاء الوقت للسؤال الحالي -->
             <div id="timeUpBanner" class="hidden bg-[#FFEDA8] border-2 border-[#74070E] rounded-2xl p-4 text-center space-y-1">
-              <p class="text-lg sm:text-xl font-bold">انتهى الوقت المحدد لهذا السؤال، وتم إظهار الإجابة الصحيحة للمراجعة.</p>
-              <p class="text-base">يمكنك الانتقال للسؤال التالي وسيبدأ المؤقت من جديد.</p>
+              <p id="txtTimeUpTitle" class="text-lg sm:text-xl font-bold">انتهى الوقت المحدد لهذا السؤال، وتم إظهار الإجابة الصحيحة للمراجعة.</p>
+              <p id="txtTimeUpDesc" class="text-base">يمكنك الانتقال للسؤال التالي وسيبدأ المؤقت من جديد.</p>
             </div>
 
             <!-- القسم العلوي: الكلمة الناقصة + زر المساعدة + زر النطق + التعريف الإنجليزي -->
@@ -462,7 +474,7 @@
               <div class="lg:col-span-7 space-y-5">
                 <div class="bg-[#F0E7DA] border-2 border-black rounded-2xl p-4 sm:p-5 space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-base sm:text-lg font-bold">أكملي الحروف الناقصة:</span>
+                    <span id="txtCompletePrompt" class="text-base sm:text-lg font-bold">أكملي الحروف الناقصة:</span>
                     <div class="flex flex-wrap items-center gap-2">
                       <!-- زر المساعدة -->
                       <button id="btnHelp" type="button" class="btn-butter rounded-xl px-4 py-2 text-base font-bold min-h-[48px] flex items-center gap-2">
@@ -471,7 +483,7 @@
                           <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
                           <line x1="12" y1="17" x2="12.01" y2="17" />
                         </svg>
-                        <span>مساعدة</span>
+                        <span id="txtHelpBtn">مساعدة</span>
                       </button>
 
                       <!-- زر النطق (يظهر بعد إكمال الكلمة) -->
@@ -481,7 +493,7 @@
                           <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                           <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
                         </svg>
-                        <span>استمعي للنطق</span>
+                        <span id="txtSpeakBtn">استمعي للنطق</span>
                       </button>
                     </div>
                   </div>
@@ -499,7 +511,7 @@
                   <!-- صندوق خيارات المساعدة (3 أو 4 حروف) -->
                   <div id="helpBox" class="hidden bg-[#FFEDA8] border-2 border-black rounded-2xl p-3.5 space-y-2">
                     <div class="flex items-center justify-between">
-                      <span class="text-base font-bold">خيارات المساعدة للحرف الناقص المحدد:</span>
+                      <span id="txtHelpTitle" class="text-base font-bold">خيارات المساعدة للحرف الناقص المحدد:</span>
                       <button id="btnCloseHelp" type="button" class="text-sm font-bold underline px-2 py-1">إغلاق</button>
                     </div>
                     <div id="helpLettersContainer" dir="ltr" class="flex flex-wrap items-center justify-center gap-3">
@@ -511,7 +523,7 @@
                 <!-- لوحة أزرار الحروف للضغط (بدون كتابة) -->
                 <div id="letterChoicesSection" class="bg-[#F0E7DA] border-2 border-black rounded-2xl p-4 sm:p-5 space-y-3">
                   <div class="flex items-center justify-between">
-                    <span class="text-base sm:text-lg font-bold">اختاري الحرف المناسب بالضغط:</span>
+                    <span id="txtPickLetterPrompt" class="text-base sm:text-lg font-bold">اختاري الحرف المناسب بالضغط:</span>
                     <span id="spellingFeedback" class="text-base font-bold"></span>
                   </div>
                   <div id="letterChoicesContainer" dir="ltr" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -524,7 +536,7 @@
               <div class="lg:col-span-5 space-y-4">
                 <div class="bg-[#FFEDA8] border-2 border-black rounded-2xl p-5 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-2.5">
-                    <span class="text-base sm:text-lg font-bold">التعريف ونوع الكلمة</span>
+                    <span id="txtDefBoxTitle" class="text-base sm:text-lg font-bold">التعريف ونوع الكلمة</span>
                     <span id="wordPosEn" dir="ltr" class="bg-[#B0A6DF] border-2 border-black rounded-xl px-3 py-1 text-base font-bold">
                       Noun
                     </span>
@@ -537,7 +549,7 @@
                 <!-- بطاقة تخمين المعنى العربي (تظهر بعد إكمال الحروف) -->
                 <div id="meaningSection" class="hidden bg-[#B0A6DF]/35 border-2 border-black rounded-2xl p-5 space-y-4">
                   <div class="space-y-1">
-                    <h3 class="text-xl sm:text-2xl font-bold">خمني معنى الكلمة</h3>
+                    <h3 id="txtGuessMeaningTitle" class="text-xl sm:text-2xl font-bold">خمني معنى الكلمة</h3>
                     <p id="meaningFeedback" class="text-base font-bold min-h-[24px]"></p>
                   </div>
 
@@ -548,15 +560,15 @@
                   <!-- بطاقة التوضيح العربي الكامل بعد اختيار المعنى الصحيح -->
                   <div id="arabicExplanationBox" class="hidden bg-[#F0E7DA] border-2 border-[#4E6813] rounded-2xl p-4 space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black pb-2">
-                      <span class="text-lg font-bold">البطاقة التعليمية العربية</span>
+                      <span id="txtCardEduTitle" class="text-lg font-bold">البطاقة التعليمية العربية</span>
                       <span id="wordPosAr" class="bg-[#4E6813] text-[#F0E7DA] rounded-xl px-3 py-1 text-base font-bold">
                         اسم
                       </span>
                     </div>
                     <p class="text-lg font-bold">
-                      المعنى: <span id="wordMeaningAr" class="underline"></span>
+                      <span id="txtMeaningLabel">المعنى:</span> <span id="wordMeaningAr" class="underline"></span>
                     </p>
-                    <p id="wordDefAr" class="text-base sm:text-lg leading-relaxed">
+                    <p id="wordDefAr" dir="rtl" class="text-base sm:text-lg leading-relaxed text-right">
                       التعريف العربي يظهر هنا.
                     </p>
                   </div>
@@ -567,7 +579,7 @@
             <!-- شريط إكمال المستوى والانتقال -->
             <div id="levelActionFooter" class="pt-3 border-t-2 border-black flex flex-wrap items-center justify-between gap-3">
               <div class="text-base sm:text-lg font-bold">
-                <span>الكلمات المكتملة في هذا المستوى: </span>
+                <span id="txtLevelSolvedLabel">الكلمات المكتملة في هذا المستوى: </span>
                 <span id="levelSolvedCounter">0 من 50</span>
               </div>
 
@@ -577,13 +589,13 @@
             </div>
           </div>
 
-          <!-- السهم الأيسر للتنقل للسؤال التالي -->
+          <!-- السهم الثاني للتنقل للسؤال التالي -->
           <div class="flex items-center">
             <button id="btnNextQuestion" type="button" aria-label="السؤال التالي" class="btn-butter rounded-2xl p-3 sm:p-4 min-h-[72px] sm:min-h-[96px] flex flex-col items-center justify-center gap-1 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
-              <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <svg id="iconNextArrow" class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="15 18 9 12 15 6" />
               </svg>
-              <span class="text-xs sm:text-sm font-bold">التالي</span>
+              <span id="txtNextBtn" class="text-xs sm:text-sm font-bold">التالي</span>
             </button>
           </div>
         </div>
@@ -592,7 +604,7 @@
       <!-- 3. شاشة الانتقال بين المستويات -->
       <section id="screenLevelTransition" class="hidden w-full max-w-2xl mx-auto">
         <div class="bg-[#FFEDA8] border-2 border-black rounded-3xl p-6 sm:p-9 text-center space-y-5 shadow-sm">
-          <div class="inline-block bg-[#4E6813] text-[#F0E7DA] rounded-2xl px-5 py-2 text-lg font-bold">
+          <div id="txtTransitionBadge" class="inline-block bg-[#4E6813] text-[#F0E7DA] rounded-2xl px-5 py-2 text-lg font-bold">
             اكتملت المرحلة بنجاح
           </div>
           <h2 id="transitionTitle" class="text-2xl sm:text-4xl font-bold">
@@ -610,8 +622,8 @@
       <!-- 4. شاشة الملخص النهائي وسكور الأخطاء -->
       <section id="screenSummary" class="hidden w-full space-y-6">
         <div class="bg-[#FFEDA8] border-2 border-black rounded-3xl p-6 sm:p-8 text-center space-y-3 shadow-sm">
-          <h2 class="text-3xl sm:text-4xl font-bold">ملخص الأداء ومراجعة الأخطاء</h2>
-          <p class="text-lg sm:text-xl">
+          <h2 id="txtSummaryTitle" class="text-3xl sm:text-4xl font-bold">ملخص الأداء ومراجعة الأخطاء</h2>
+          <p id="txtSummaryDesc" class="text-lg sm:text-xl">
             يوضح الجدول التالي الكلمات التي وقعت فيها أخطاء أثناء اللعب، مقسمة إلى عمود أخطاء الحروف وعمود أخطاء المعاني للمراجعة والاستفادة.
           </p>
           <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
@@ -632,7 +644,7 @@
           <!-- العمود الأول: أخطاء الحروف (السبيلنق) -->
           <div class="bg-white/95 border-2 border-black rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
             <div class="bg-[#B0A6DF] border-2 border-black rounded-2xl p-3.5 text-center">
-              <h3 class="text-xl sm:text-2xl font-bold">أخطاء الحروف (السبيلنق)</h3>
+              <h3 id="txtSpellingColTitle" class="text-xl sm:text-2xl font-bold">أخطاء الحروف (السبيلنق)</h3>
             </div>
             <div id="spellingMistakesList" class="space-y-3">
               <!-- قائمة أخطاء الحروف -->
@@ -642,7 +654,7 @@
           <!-- العمود الثاني: أخطاء المعنى -->
           <div class="bg-white/95 border-2 border-black rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
             <div class="bg-[#FFEDA8] border-2 border-black rounded-2xl p-3.5 text-center">
-              <h3 class="text-xl sm:text-2xl font-bold">أخطاء المعنى</h3>
+              <h3 id="txtMeaningColTitle" class="text-xl sm:text-2xl font-bold">أخطاء المعنى</h3>
             </div>
             <div id="meaningMistakesList" class="space-y-3">
               <!-- قائمة أخطاء المعنى -->
@@ -664,8 +676,8 @@
       <!-- 5. شاشة الخروج الآمنة -->
       <section id="screenExited" class="hidden w-full max-w-xl mx-auto">
         <div class="bg-[#F0E7DA] border-2 border-black rounded-3xl p-8 text-center space-y-5 shadow-sm">
-          <h2 class="text-2xl sm:text-3xl font-bold">تم الخروج من الجلسة الحالية</h2>
-          <p class="text-lg">نأمل أن تكوني قد استمتعت واستفدت من تعلم المفردات الجديدة.</p>
+          <h2 id="txtExitedTitle" class="text-2xl sm:text-3xl font-bold">تم الخروج من الجلسة الحالية</h2>
+          <p id="txtExitedDesc" class="text-lg">نأمل أن تكوني قد استمتعت واستفدت من تعلم المفردات الجديدة.</p>
           <button id="btnReturnFromExit" type="button" class="btn-primary rounded-2xl px-8 py-4 text-xl font-bold min-h-[56px]">
             العودة إلى الواجهة الرئيسية
           </button>
@@ -676,7 +688,7 @@
 
     <!-- حقوق الملكية في أسفل اليسار -->
     <footer class="w-full max-w-6xl mx-auto px-4 pb-4 pt-2 flex justify-start pointer-events-none">
-      <p class="text-sm sm:text-base font-bold text-black" style="opacity: 0.66;">
+      <p id="txtFooterRights" class="text-sm sm:text-base font-bold text-black" style="opacity: 0.66;">
         بدورة 2026
       </p>
     </footer>
@@ -702,7 +714,243 @@
 
   <script>
     /**
-     * قاعدة بيانات المفردات التعليمية المعتمدة (متوسطة ومتقدمة C1)
+     * قاموس ترجمة الواجهة والتصنيفات بين العربية والإنجليزية
+     */
+    const UI_STRINGS = {
+      ar: {
+        pageTitle: "إتقان المفردات - لعبة إكمال الكلمات الإنجليزية",
+        navHome: "القائمة الرئيسية",
+        navRestart: "إعادة اللعبة",
+        navExit: "خروج",
+        homeBadge: "منصة تعلم المفردات الإنجليزية والعربية",
+        homeTitle: "لعبة إكمال الكلمات الإنجليزية وتخمين معانيها",
+        homeSubtitle: "أكملي الحروف الناقصة في الكلمة الإنجليزية بالاستعانة بنوعها وتعريفها، ثم استمعي لنطقها وخمني معناها العربي الدقيق مع بيان نوعها وتعريفها.",
+        defaultTitle: "الوضع الافتراضي السريع",
+        defaultBadge: "موصى به",
+        defaultDesc: "ابدئي مباشرة برحلة متدرجة تجمع كل التخصصات وتنتقل بك تلقائياً عبر المستويات الثلاثة (50 سؤالاً في كل مستوى):",
+        defaultItem1: "<strong>سهل:</strong> 50 سؤالاً (دقيقة ونصف لكل سؤال)",
+        defaultItem2: "<strong>متوسط:</strong> 50 سؤالاً (دقيقة ونصف لكل سؤال)",
+        defaultItem3: "<strong>صعب:</strong> 50 سؤالاً (دقيقتان لكل سؤال)",
+        defaultItem4: "<strong>التصنيفات:</strong> متنوعة وعشوائية من جميع المجالات",
+        btnStartDefault: "ابدئي بالوضع الافتراضي",
+        customTitle: "تخصيص إعدادات اللعبة",
+        customBadge: "اختيار حر",
+        lblLevelMode: "المستوى المطلوب:",
+        optProgression: "تدرج كامل",
+        level1: "سهل",
+        level2: "متوسط",
+        level3: "صعب",
+        lblTimer: "مؤقت السؤال:",
+        optNoTimer: "بدون مؤقت",
+        optTimer90: "دقيقة ونصف",
+        optTimer120: "دقيقتان",
+        optTimer60: "دقيقة واحدة",
+        lblCategory: "التصنيف المعرفي:",
+        optAllCategories: "جميع التصنيفات",
+        lblTier: "مستوى المفردات:",
+        optTierAll: "الكل",
+        optTierIntermediate: "متوسط",
+        optTierAdvanced: "متقدم",
+        lblQuestionCount: "عدد الأسئلة في كل مستوى:",
+        countLabels: {
+          50: "50 سؤالاً",
+          150: "150 سؤالاً",
+          300: "300 سؤال",
+          600: "600 سؤال"
+        },
+        btnStartCustom: "ابدئي اللعبة بالإعدادات المخصصة",
+        prevBtn: "السابق",
+        nextBtn: "التالي",
+        timeUpTitle: "انتهى الوقت المحدد لهذا السؤال، وتم إظهار الإجابة الصحيحة للمراجعة.",
+        timeUpDesc: "يمكنك الانتقال للسؤال التالي وسيبدأ المؤقت من جديد.",
+        completePrompt: "أكملي الحروف الناقصة:",
+        helpBtn: "مساعدة",
+        speakBtn: "استمعي للنطق",
+        speechNotice: "النطق الصوتي التلقائي غير مدعوم على هذا المتصفح أو الجهاز.",
+        helpTitle: "خيارات المساعدة للحرف الناقص المحدد:",
+        closeHelp: "إغلاق",
+        pickLetterPrompt: "اختاري الحرف المناسب بالضغط:",
+        defBoxTitle: "التعريف ونوع الكلمة",
+        guessMeaningTitle: "خمني معنى الكلمة",
+        cardEduTitle: "البطاقة التعليمية العربية",
+        meaningLabel: "المعنى:",
+        levelSolvedLabel: "الكلمات المكتملة في هذا المستوى: ",
+        categoryBadgePrefix: "تصنيف: ",
+        progressFormat: (curr, total) => `السؤال ${curr} من ${total}`,
+        solvedCounterFormat: (done, total) => `${done} من ${total}`,
+        feedbackCorrectLetter: "حرف صحيح",
+        feedbackWrongLetter: "حرف غير مناسب، جربي حرفاً آخر",
+        feedbackTimeoutMeaning: "تم عرض المعنى الصحيح لانتهاء الوقت.",
+        feedbackCorrectMeaning: "إجابة صحيحة، أحسنت.",
+        feedbackWrongMeaning: "اختيار غير صحيح، حاولي مرة أخرى للوصول للمعنى الصحيح.",
+        feedbackPickMeaning: "اختاري المعنى العربي الصحيح للكلمة:",
+        btnNextLevel: "الانتقال إلى المستوى التالي",
+        btnFinishSummary: "إنهاء وعرض ملخص الأخطاء",
+        btnNextQuestion: "السؤال التالي",
+        btnFirstIncomplete: "العودة لأول سؤال غير مكتمل",
+        transitionBadge: "اكتملت المرحلة بنجاح",
+        transitionTitleFormat: (lvl) => `أحسنت، أنهيت مستوى ${lvl}`,
+        transitionDescFormat: (lvl) => `المرحلة القادمة هي مستوى ${lvl}. استعدي لبدء التحدي الجديد.`,
+        btnContinueNextLevel: "الانتقال للمستوى التالي",
+        summaryTitle: "ملخص الأداء ومراجعة الأخطاء",
+        summaryDesc: "يوضح الجدول التالي الكلمات التي وقعت فيها أخطاء أثناء اللعب، مقسمة إلى عمود أخطاء الحروف وعمود أخطاء المعاني للمراجعة والاستفادة.",
+        summaryTotalFormat: (n) => `إجمالي الكلمات في الجلسة: ${n}`,
+        summarySpellingFormat: (n) => `مجموع أخطاء الحروف: ${n}`,
+        summaryMeaningFormat: (n) => `مجموع أخطاء المعاني: ${n}`,
+        spellingColTitle: "أخطاء الحروف (السبيلنق)",
+        meaningColTitle: "أخطاء المعنى",
+        noSpellingMistakes: "ممتاز، لم تسجل أي أخطاء في تهجئة الحروف.",
+        noMeaningMistakes: "رائع، لم تسجل أي أخطاء في تخمين المعاني العربية.",
+        spellingMistakeCountFormat: (n) => `عدد المحاولات الخاطئة: ${n}`,
+        correctMeaningLabelFormat: (m) => `المعنى الصحيح: ${m}`,
+        meaningMistakeCountFormat: (n) => `أخطاء التخمين: ${n}`,
+        btnSummaryRestart: "إعادة اللعب بنفس الإعدادات",
+        btnSummaryHome: "العودة إلى القائمة الرئيسية",
+        exitedTitle: "تم الخروج من الجلسة الحالية",
+        exitedDesc: "نأمل أن تكوني قد استمتعت واستفدت من تعلم المفردات الجديدة.",
+        btnReturnFromExit: "العودة إلى الواجهة الرئيسية",
+        confirmYes: "نعم، تأكيد",
+        confirmNo: "إلغاء",
+        confirmHomeTitle: "العودة إلى القائمة الرئيسية",
+        confirmHomeMsg: "هل أنت متأكدة من رغبتك في العودة إلى القائمة الرئيسية؟ سيتم إنهاء الجلسة الحالية.",
+        confirmRestartTitle: "إعادة اللعبة",
+        confirmRestartMsg: "هل أنت متأكدة من رغبتك في إعادة اللعبة من البداية بنفس الإعدادات؟",
+        confirmExitTitle: "تأكيد الخروج",
+        confirmExitMsg: "هل أنت متأكدة من رغبتك في الخروج من اللعبة؟",
+        footerRights: "بدورة 2026"
+      },
+      en: {
+        pageTitle: "Vocabulary Mastery - English Word Completion Game",
+        navHome: "Main Menu",
+        navRestart: "Restart Game",
+        navExit: "Exit",
+        homeBadge: "English & Arabic Vocabulary Learning Platform",
+        homeTitle: "English Word Completion & Meaning Game",
+        homeSubtitle: "Complete the missing letters in each English word using its part of speech and definition, listen to its pronunciation, and guess its accurate Arabic meaning.",
+        defaultTitle: "Quick Default Mode",
+        defaultBadge: "Recommended",
+        defaultDesc: "Start right away with a progressive journey across all categories through three levels (50 questions per level):",
+        defaultItem1: "<strong>Easy:</strong> 50 questions (1 min 30 sec per question)",
+        defaultItem2: "<strong>Medium:</strong> 50 questions (1 min 30 sec per question)",
+        defaultItem3: "<strong>Hard:</strong> 50 questions (2 minutes per question)",
+        defaultItem4: "<strong>Categories:</strong> Diverse & random from all fields",
+        btnStartDefault: "Start Default Mode",
+        customTitle: "Customize Game Settings",
+        customBadge: "Custom Choice",
+        lblLevelMode: "Difficulty Level:",
+        optProgression: "Full Progression",
+        level1: "Easy",
+        level2: "Medium",
+        level3: "Hard",
+        lblTimer: "Question Timer:",
+        optNoTimer: "No Timer",
+        optTimer90: "1 Minute 30 Seconds",
+        optTimer120: "2 Minutes",
+        optTimer60: "1 Minute",
+        lblCategory: "Knowledge Category:",
+        optAllCategories: "All Categories",
+        lblTier: "Vocabulary Level:",
+        optTierAll: "All",
+        optTierIntermediate: "Intermediate",
+        optTierAdvanced: "Advanced",
+        lblQuestionCount: "Questions per Level:",
+        countLabels: {
+          50: "50 Questions",
+          150: "150 Questions",
+          300: "300 Questions",
+          600: "600 Questions"
+        },
+        btnStartCustom: "Start Custom Game",
+        prevBtn: "Previous",
+        nextBtn: "Next",
+        timeUpTitle: "Time is up for this question. The correct answer is shown for review.",
+        timeUpDesc: "You can move to the next question and the timer will restart.",
+        completePrompt: "Complete the missing letters:",
+        helpBtn: "Hint",
+        speakBtn: "Listen",
+        speechNotice: "Automatic text-to-speech is not supported on this browser or device.",
+        helpTitle: "Hint options for the selected missing letter:",
+        closeHelp: "Close",
+        pickLetterPrompt: "Tap the matching letter:",
+        defBoxTitle: "Definition & Part of Speech",
+        guessMeaningTitle: "Guess the Arabic Meaning",
+        cardEduTitle: "Arabic Learning Card",
+        meaningLabel: "Meaning:",
+        levelSolvedLabel: "Completed words in this level: ",
+        categoryBadgePrefix: "Category: ",
+        progressFormat: (curr, total) => `Question ${curr} of ${total}`,
+        solvedCounterFormat: (done, total) => `${done} of ${total}`,
+        feedbackCorrectLetter: "Correct letter",
+        feedbackWrongLetter: "Incorrect letter, try another one",
+        feedbackTimeoutMeaning: "Correct meaning shown because time expired.",
+        feedbackCorrectMeaning: "Correct answer, well done.",
+        feedbackWrongMeaning: "Incorrect choice, try again to find the right meaning.",
+        feedbackPickMeaning: "Choose the correct Arabic meaning:",
+        btnNextLevel: "Proceed to Next Level",
+        btnFinishSummary: "Finish & View Mistakes Summary",
+        btnNextQuestion: "Next Question",
+        btnFirstIncomplete: "Go to First Incomplete Question",
+        transitionBadge: "Stage Completed Successfully",
+        transitionTitleFormat: (lvl) => `Well done! You completed ${lvl} level`,
+        transitionDescFormat: (lvl) => `The next stage is ${lvl} level. Get ready for the new challenge.`,
+        btnContinueNextLevel: "Continue to Next Level",
+        summaryTitle: "Performance Summary & Mistakes Review",
+        summaryDesc: "The table below lists the words where mistakes occurred during the session, separated into spelling mistakes and meaning mistakes for review.",
+        summaryTotalFormat: (n) => `Total Words in Session: ${n}`,
+        summarySpellingFormat: (n) => `Total Spelling Mistakes: ${n}`,
+        summaryMeaningFormat: (n) => `Total Meaning Mistakes: ${n}`,
+        spellingColTitle: "Spelling Mistakes",
+        meaningColTitle: "Meaning Mistakes",
+        noSpellingMistakes: "Excellent! No spelling mistakes were recorded.",
+        noMeaningMistakes: "Great! No Arabic meaning mistakes were recorded.",
+        spellingMistakeCountFormat: (n) => `Wrong attempts: ${n}`,
+        correctMeaningLabelFormat: (m) => `Correct meaning: ${m}`,
+        meaningMistakeCountFormat: (n) => `Wrong guesses: ${n}`,
+        btnSummaryRestart: "Play Again with Same Settings",
+        btnSummaryHome: "Return to Main Menu",
+        exitedTitle: "You Have Exited the Current Session",
+        exitedDesc: "We hope you enjoyed and benefited from learning new vocabulary.",
+        btnReturnFromExit: "Return to Main Screen",
+        confirmYes: "Yes, Confirm",
+        confirmNo: "Cancel",
+        confirmHomeTitle: "Return to Main Menu",
+        confirmHomeMsg: "Are you sure you want to return to the main menu? Your current session will end.",
+        confirmRestartTitle: "Restart Game",
+        confirmRestartMsg: "Are you sure you want to restart the game from the beginning with the same settings?",
+        confirmExitTitle: "Confirm Exit",
+        confirmExitMsg: "Are you sure you want to exit the game?",
+        footerRights: "Badoorah 2026"
+      }
+    };
+
+    const CATEGORY_TRANSLATIONS = {
+      "الحياة اليومية والمنزل": "Daily Life & Home",
+      "الطعام والطبخ": "Food & Cooking",
+      "الرياضة واللياقة": "Sports & Fitness",
+      "السفر والمواصلات": "Travel & Transportation",
+      "العمل والمهن": "Work & Professions",
+      "التقنية والعلوم": "Technology & Science",
+      "الطبيعة والبيئة": "Nature & Environment",
+      "المشاعر والصفات": "Emotions & Traits",
+      "الفنون والثقافة": "Arts & Culture",
+      "التعليم واللغة": "Education & Language"
+    };
+
+    function t(key) {
+      return UI_STRINGS[state.lang][key];
+    }
+
+    function getCategoryLabel(catKey) {
+      if (catKey === "all") return t("optAllCategories");
+      return state.lang === "en" ? (CATEGORY_TRANSLATIONS[catKey] || catKey) : catKey;
+    }
+
+    function getLevelLabel(levelNum) {
+      return UI_STRINGS[state.lang][`level${levelNum}`];
+    }
+
+    /**
+     * قاعدة بيانات المفردات التعليمية المعتمدة (متوسطة ومتقدمة)
      * موزعة على التصنيفات العشرة المتفق عليها مع نوع الكلمة وتعريفها بالإنجليزي والعربي
      */
     const VOCABULARY_BANK = [
@@ -881,6 +1129,7 @@
      * حالة اللعبة وإعدادات الجلسة
      */
     const state = {
+      lang: "ar", // "ar" | "en"
       mode: "default", // "default" | "custom"
       levelsQueue: [1, 2, 3],
       currentLevelQueueIndex: 0,
@@ -900,11 +1149,151 @@
       pendingConfirmAction: null
     };
 
-    const LEVEL_LABELS = {
-      1: "سهل",
-      2: "متوسط",
-      3: "صعب"
-    };
+    /**
+     * تطبيق اللغة المختارة وتحديث اتجاه الصفحة وجميع النصوص
+     */
+    function applyLanguage(lang) {
+      state.lang = lang;
+      const isEn = lang === "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isEn ? "ltr" : "rtl";
+      document.title = t("pageTitle");
+
+      // تحديث أزرار تبديل اللغة
+      const btnAr = document.getElementById("btnLangAr");
+      const btnEn = document.getElementById("btnLangEn");
+      if (isEn) {
+        btnEn.classList.add("bg-[#B0A6DF]", "border", "border-black");
+        btnAr.classList.remove("bg-[#B0A6DF]", "border", "border-black");
+      } else {
+        btnAr.classList.add("bg-[#B0A6DF]", "border", "border-black");
+        btnEn.classList.remove("bg-[#B0A6DF]", "border", "border-black");
+      }
+
+      // تحديث نصوص الشريط العلوي
+      document.getElementById("txtNavHome").textContent = t("navHome");
+      document.getElementById("txtNavRestart").textContent = t("navRestart");
+      document.getElementById("txtNavExit").textContent = t("navExit");
+
+      // تحديث نصوص الشاشة الرئيسية
+      document.getElementById("txtHomeBadge").textContent = t("homeBadge");
+      document.getElementById("txtHomeTitle").textContent = t("homeTitle");
+      document.getElementById("txtHomeSubtitle").textContent = t("homeSubtitle");
+      document.getElementById("txtDefaultTitle").textContent = t("defaultTitle");
+      document.getElementById("txtDefaultBadge").textContent = t("defaultBadge");
+      document.getElementById("txtDefaultDesc").textContent = t("defaultDesc");
+      document.getElementById("txtDefaultItem1").innerHTML = t("defaultItem1");
+      document.getElementById("txtDefaultItem2").innerHTML = t("defaultItem2");
+      document.getElementById("txtDefaultItem3").innerHTML = t("defaultItem3");
+      document.getElementById("txtDefaultItem4").innerHTML = t("defaultItem4");
+      document.getElementById("btnStartDefault").textContent = t("btnStartDefault");
+
+      document.getElementById("txtCustomTitle").textContent = t("customTitle");
+      document.getElementById("txtCustomBadge").textContent = t("customBadge");
+      document.getElementById("lblLevelMode").textContent = t("lblLevelMode");
+      document.getElementById("lblTimer").textContent = t("lblTimer");
+      document.getElementById("lblCategory").textContent = t("lblCategory");
+      document.getElementById("lblTier").textContent = t("lblTier");
+      document.getElementById("lblQuestionCount").textContent = t("lblQuestionCount");
+      document.getElementById("btnStartCustom").textContent = t("btnStartCustom");
+
+      // تحديث خيارات القوائم المنسدلة
+      const selLevel = document.getElementById("selectLevelMode");
+      selLevel.options[0].textContent = t("optProgression");
+      selLevel.options[1].textContent = t("level1");
+      selLevel.options[2].textContent = t("level2");
+      selLevel.options[3].textContent = t("level3");
+
+      const selTimer = document.getElementById("selectTimer");
+      selTimer.options[0].textContent = t("optNoTimer");
+      selTimer.options[1].textContent = t("optTimer90");
+      selTimer.options[2].textContent = t("optTimer120");
+      selTimer.options[3].textContent = t("optTimer60");
+
+      const selCategory = document.getElementById("selectCategory");
+      Array.from(selCategory.options).forEach(opt => {
+        opt.textContent = getCategoryLabel(opt.value);
+      });
+
+      const selTier = document.getElementById("selectTier");
+      selTier.options[0].textContent = t("optTierAll");
+      selTier.options[1].textContent = t("optTierIntermediate");
+      selTier.options[2].textContent = t("optTierAdvanced");
+
+      // تحديث أزرار عدد الأسئلة
+      const countLabels = t("countLabels");
+      document.querySelectorAll(".count-choice-btn").forEach(btn => {
+        const cnt = Number(btn.dataset.count);
+        if (countLabels[cnt]) {
+          btn.textContent = countLabels[cnt];
+        }
+      });
+
+      // تحديث نصوص شاشة اللعب
+      document.getElementById("txtPrevBtn").textContent = t("prevBtn");
+      document.getElementById("txtNextBtn").textContent = t("nextBtn");
+      document.getElementById("btnPrevQuestion").setAttribute("aria-label", t("prevBtn"));
+      document.getElementById("btnNextQuestion").setAttribute("aria-label", t("nextBtn"));
+
+      // عكس اتجاه أيقونات الأسهم الجانبية حسب اتجاه اللغة
+      const prevArrowPoly = document.querySelector("#iconPrevArrow polyline");
+      const nextArrowPoly = document.querySelector("#iconNextArrow polyline");
+      if (isEn) {
+        prevArrowPoly.setAttribute("points", "15 18 9 12 15 6");
+        nextArrowPoly.setAttribute("points", "9 18 15 12 9 6");
+      } else {
+        prevArrowPoly.setAttribute("points", "9 18 15 12 9 6");
+        nextArrowPoly.setAttribute("points", "15 18 9 12 15 6");
+      }
+
+      document.getElementById("txtTimeUpTitle").textContent = t("timeUpTitle");
+      document.getElementById("txtTimeUpDesc").textContent = t("timeUpDesc");
+      document.getElementById("txtCompletePrompt").textContent = t("completePrompt");
+      document.getElementById("txtHelpBtn").textContent = t("helpBtn");
+      document.getElementById("txtSpeakBtn").textContent = t("speakBtn");
+      document.getElementById("speechNotice").textContent = t("speechNotice");
+      document.getElementById("txtHelpTitle").textContent = t("helpTitle");
+      document.getElementById("btnCloseHelp").textContent = t("closeHelp");
+      document.getElementById("txtPickLetterPrompt").textContent = t("pickLetterPrompt");
+      document.getElementById("txtDefBoxTitle").textContent = t("defBoxTitle");
+      document.getElementById("txtGuessMeaningTitle").textContent = t("guessMeaningTitle");
+      document.getElementById("txtCardEduTitle").textContent = t("cardEduTitle");
+      document.getElementById("txtMeaningLabel").textContent = t("meaningLabel");
+      document.getElementById("txtLevelSolvedLabel").textContent = t("levelSolvedLabel");
+
+      // تحديث شاشة الانتقال والنهاية والخروج والحقوق
+      document.getElementById("txtTransitionBadge").textContent = t("transitionBadge");
+      document.getElementById("btnContinueNextLevel").textContent = t("btnContinueNextLevel");
+
+      document.getElementById("txtSummaryTitle").textContent = t("summaryTitle");
+      document.getElementById("txtSummaryDesc").textContent = t("summaryDesc");
+      document.getElementById("txtSpellingColTitle").textContent = t("spellingColTitle");
+      document.getElementById("txtMeaningColTitle").textContent = t("meaningColTitle");
+      document.getElementById("btnSummaryRestart").textContent = t("btnSummaryRestart");
+      document.getElementById("btnSummaryHome").textContent = t("btnSummaryHome");
+
+      document.getElementById("txtExitedTitle").textContent = t("exitedTitle");
+      document.getElementById("txtExitedDesc").textContent = t("exitedDesc");
+      document.getElementById("btnReturnFromExit").textContent = t("btnReturnFromExit");
+
+      document.getElementById("btnConfirmYes").textContent = t("confirmYes");
+      document.getElementById("btnConfirmNo").textContent = t("confirmNo");
+      document.getElementById("txtFooterRights").textContent = t("footerRights");
+
+      // إعادة رسم الشاشة النشطة حالياً لتحديث النصوص الديناميكية
+      if (!screens.game.classList.contains("hidden") && state.questions.length > 0) {
+        renderCurrentQuestion();
+      } else if (!screens.summary.classList.contains("hidden")) {
+        renderFinalSummary();
+      } else if (!screens.transition.classList.contains("hidden")) {
+        const finishedLevelNum = state.levelsQueue[state.currentLevelQueueIndex];
+        const nextLevelNum = state.levelsQueue[state.currentLevelQueueIndex + 1];
+        document.getElementById("transitionTitle").textContent =
+          t("transitionTitleFormat")(getLevelLabel(finishedLevelNum));
+        document.getElementById("transitionDesc").textContent =
+          t("transitionDescFormat")(getLevelLabel(nextLevelNum));
+      }
+    }
 
     // عناصر الواجهة
     const screens = {
@@ -1254,11 +1643,13 @@
       const missingCount = state.levelsQueue[state.currentLevelQueueIndex];
 
       // تحديث الشريط العلوي
-      document.getElementById("badgeLevel").textContent = LEVEL_LABELS[missingCount];
+      document.getElementById("badgeLevel").textContent = getLevelLabel(missingCount);
       document.getElementById("badgeCategory").textContent =
-        state.selectedCategory === "all" ? `تصنيف: ${q.entry.category}` : state.selectedCategory;
+        state.selectedCategory === "all"
+          ? `${t("categoryBadgePrefix")}${getCategoryLabel(q.entry.category)}`
+          : getCategoryLabel(state.selectedCategory);
       document.getElementById("badgeProgress").textContent =
-        `السؤال ${state.currentQuestionIndex + 1} من ${state.questions.length}`;
+        t("progressFormat")(state.currentQuestionIndex + 1, state.questions.length);
 
       // تنبيه انتهاء الوقت للسؤال الحالي
       const timeUpBanner = document.getElementById("timeUpBanner");
@@ -1306,7 +1697,7 @@
         if (!isMissing) {
           slot.textContent = ch;
           slot.disabled = true;
-          slot.setAttribute("aria-label", `حرف ${ch}`);
+          slot.setAttribute("aria-label", `Letter ${ch}`);
         } else {
           const filled = q.filledLetters[idx];
           if (filled) {
@@ -1319,7 +1710,7 @@
             if (q.activeSlotIndex === idx) {
               slot.classList.add("letter-slot-active");
             }
-            slot.setAttribute("aria-label", `خانة حرف ناقص رقم ${idx + 1}`);
+            slot.setAttribute("aria-label", `Missing letter slot ${idx + 1}`);
             slot.addEventListener("click", () => {
               q.activeSlotIndex = idx;
               q.helpOpen = false;
@@ -1351,7 +1742,6 @@
       // لوحة الحروف القابلة للضغط
       const choicesSection = document.getElementById("letterChoicesSection");
       const choicesContainer = document.getElementById("letterChoicesContainer");
-      const spellingFeedback = document.getElementById("spellingFeedback");
 
       if (q.isWordCompleted) {
         choicesSection.classList.add("hidden");
@@ -1385,6 +1775,7 @@
         q.meaningOptions.forEach(optionText => {
           const mBtn = document.createElement("button");
           mBtn.type = "button";
+          mBtn.dir = "rtl";
           const isCorrectOption = optionText === q.entry.meaningAr;
           const wasWronglyPicked = q.wrongMeaningPicked.has(optionText);
 
@@ -1406,8 +1797,8 @@
 
         if (q.isMeaningCompleted) {
           meaningFeedback.textContent = q.revealedByTimeout
-            ? "تم عرض المعنى الصحيح لانتهاء الوقت."
-            : "إجابة صحيحة، أحسنت.";
+            ? t("feedbackTimeoutMeaning")
+            : t("feedbackCorrectMeaning");
           arabicBox.classList.remove("hidden");
           document.getElementById("wordPosAr").textContent = q.entry.posAr;
           document.getElementById("wordMeaningAr").textContent = q.entry.meaningAr;
@@ -1415,9 +1806,9 @@
         } else {
           arabicBox.classList.add("hidden");
           if (q.wrongMeaningPicked.size > 0) {
-            meaningFeedback.textContent = "اختيار غير صحيح، حاولي مرة أخرى للوصول للمعنى الصحيح.";
+            meaningFeedback.textContent = t("feedbackWrongMeaning");
           } else {
-            meaningFeedback.textContent = "اختاري المعنى العربي الصحيح للكلمة:";
+            meaningFeedback.textContent = t("feedbackPickMeaning");
           }
         }
       }
@@ -1425,7 +1816,7 @@
       // تحديث عداد الكلمات المكتملة وزر المتابعة السفلي
       const completedCount = state.questions.filter(item => item.isMeaningCompleted).length;
       document.getElementById("levelSolvedCounter").textContent =
-        `${completedCount} من ${state.questions.length}`;
+        t("solvedCounterFormat")(completedCount, state.questions.length);
 
       const btnBottomNext = document.getElementById("btnNextQuestionOrLevel");
       const allDone = completedCount === state.questions.length;
@@ -1433,12 +1824,12 @@
 
       if (allDone) {
         btnBottomNext.textContent = hasMoreLevels
-          ? "الانتقال إلى المستوى التالي"
-          : "إنهاء وعرض ملخص الأخطاء";
+          ? t("btnNextLevel")
+          : t("btnFinishSummary");
       } else if (state.currentQuestionIndex < state.questions.length - 1) {
-        btnBottomNext.textContent = "السؤال التالي";
+        btnBottomNext.textContent = t("btnNextQuestion");
       } else {
-        btnBottomNext.textContent = "العودة لأول سؤال غير مكتمل";
+        btnBottomNext.textContent = t("btnFirstIncomplete");
       }
     }
 
@@ -1466,7 +1857,7 @@
           q.usedTileIndices.push(tileIdx);
         }
         q.helpOpen = false;
-        spellingFeedback.textContent = "حرف صحيح";
+        spellingFeedback.textContent = t("feedbackCorrectLetter");
 
         // الانتقال للخانة الناقصة التالية إن وجدت
         const nextMissing = q.missingIndices.find(idx => !q.filledLetters[idx]);
@@ -1481,7 +1872,7 @@
       } else {
         // الحرف خاطئ: تسجيل خطأ السبيلنق والسماح بالمحاولة مجدداً
         recordSpellingMistake(q.entry.word);
-        spellingFeedback.textContent = "حرف غير مناسب، جربي حرفاً آخر";
+        spellingFeedback.textContent = t("feedbackWrongLetter");
         if (btnElement) {
           btnElement.classList.add("animate-shake", "border-[#74070E]");
           setTimeout(() => {
@@ -1546,9 +1937,9 @@
         const finishedLevelNum = state.levelsQueue[state.currentLevelQueueIndex];
         const nextLevelNum = state.levelsQueue[state.currentLevelQueueIndex + 1];
         document.getElementById("transitionTitle").textContent =
-          `أحسنت، أنهيت مستوى ${LEVEL_LABELS[finishedLevelNum]}`;
+          t("transitionTitleFormat")(getLevelLabel(finishedLevelNum));
         document.getElementById("transitionDesc").textContent =
-          `المرحلة القادمة هي مستوى ${LEVEL_LABELS[nextLevelNum]}. استعدي لبدء التحدي الجديد.`;
+          t("transitionDescFormat")(getLevelLabel(nextLevelNum));
         showScreen("transition");
       } else {
         renderFinalSummary();
@@ -1567,11 +1958,11 @@
       const totalMeaningErrors = meaningItems.reduce((sum, item) => sum + item.count, 0);
 
       document.getElementById("summaryTotalWords").textContent =
-        `إجمالي الكلمات في الجلسة: ${state.totalWordsPresented}`;
+        t("summaryTotalFormat")(state.totalWordsPresented);
       document.getElementById("summarySpellingCount").textContent =
-        `مجموع أخطاء الحروف: ${totalSpellingErrors}`;
+        t("summarySpellingFormat")(totalSpellingErrors);
       document.getElementById("summaryMeaningCount").textContent =
-        `مجموع أخطاء المعاني: ${totalMeaningErrors}`;
+        t("summaryMeaningFormat")(totalMeaningErrors);
 
       // تعبئة عمود أخطاء الحروف (السبيلنق)
       const spellingListEl = document.getElementById("spellingMistakesList");
@@ -1579,7 +1970,7 @@
       if (spellingItems.length === 0) {
         spellingListEl.innerHTML = `
           <div class="bg-[#F0E7DA] border-2 border-[#4E6813] rounded-2xl p-4 text-center text-lg font-bold">
-            ممتاز، لم تسجل أي أخطاء في تهجئة الحروف.
+            ${t("noSpellingMistakes")}
           </div>
         `;
       } else {
@@ -1589,7 +1980,7 @@
           row.innerHTML = `
             <span dir="ltr" class="text-xl font-bold">${item.word}</span>
             <span class="bg-[#74070E] text-[#F0E7DA] rounded-xl px-3 py-1 text-base font-bold">
-              عدد المحاولات الخاطئة: ${item.count}
+              ${t("spellingMistakeCountFormat")(item.count)}
             </span>
           `;
           spellingListEl.appendChild(row);
@@ -1602,7 +1993,7 @@
       if (meaningItems.length === 0) {
         meaningListEl.innerHTML = `
           <div class="bg-[#F0E7DA] border-2 border-[#4E6813] rounded-2xl p-4 text-center text-lg font-bold">
-            رائع، لم تسجل أي أخطاء في تخمين المعاني العربية.
+            ${t("noMeaningMistakes")}
           </div>
         `;
       } else {
@@ -1612,10 +2003,10 @@
           row.innerHTML = `
             <div>
               <span dir="ltr" class="text-xl font-bold block">${item.word}</span>
-              <span class="text-base font-bold">المعنى الصحيح: ${item.meaningAr}</span>
+              <span class="text-base font-bold">${t("correctMeaningLabelFormat")(item.meaningAr)}</span>
             </div>
             <span class="bg-[#74070E] text-[#F0E7DA] rounded-xl px-3 py-1 text-base font-bold">
-              أخطاء التخمين: ${item.count}
+              ${t("meaningMistakeCountFormat")(item.count)}
             </span>
           `;
           meaningListEl.appendChild(row);
@@ -1624,6 +2015,10 @@
 
       showScreen("summary");
     }
+
+    // ربط أزرار تبديل اللغة
+    document.getElementById("btnLangAr").addEventListener("click", () => applyLanguage("ar"));
+    document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("en"));
 
     // ربط الأحداث للأزرار
     document.querySelectorAll(".count-choice-btn").forEach(btn => {
@@ -1696,8 +2091,8 @@
     // أزرار الشريط العلوي مع نوافذ التأكيد
     document.getElementById("btnNavHome").addEventListener("click", () => {
       openConfirmModal(
-        "العودة إلى القائمة الرئيسية",
-        "هل أنت متأكدة من رغبتك في العودة إلى القائمة الرئيسية؟ سيتم إنهاء الجلسة الحالية.",
+        t("confirmHomeTitle"),
+        t("confirmHomeMsg"),
         () => {
           stopTimer();
           showScreen("home");
@@ -1707,8 +2102,8 @@
 
     document.getElementById("btnNavRestart").addEventListener("click", () => {
       openConfirmModal(
-        "إعادة اللعبة",
-        "هل أنت متأكدة من رغبتك في إعادة اللعبة من البداية بنفس الإعدادات؟",
+        t("confirmRestartTitle"),
+        t("confirmRestartMsg"),
         () => {
           stopTimer();
           startGameSession(state.mode);
@@ -1718,8 +2113,8 @@
 
     document.getElementById("btnNavExit").addEventListener("click", () => {
       openConfirmModal(
-        "تأكيد الخروج",
-        "هل أنت متأكدة من رغبتك في الخروج من اللعبة؟",
+        t("confirmExitTitle"),
+        t("confirmExitMsg"),
         () => {
           stopTimer();
           showScreen("exited");
@@ -1755,13 +2150,18 @@
       if (screens.game.classList.contains("hidden")) return;
       if (!document.getElementById("confirmModal").classList.contains("hidden")) return;
 
+      const isEn = state.lang === "en";
       if (e.key === "ArrowRight") {
-        if (state.currentQuestionIndex > 0) {
-          goToQuestion(state.currentQuestionIndex - 1);
+        if (isEn) {
+          if (state.currentQuestionIndex < state.questions.length - 1) goToQuestion(state.currentQuestionIndex + 1);
+        } else {
+          if (state.currentQuestionIndex > 0) goToQuestion(state.currentQuestionIndex - 1);
         }
       } else if (e.key === "ArrowLeft") {
-        if (state.currentQuestionIndex < state.questions.length - 1) {
-          goToQuestion(state.currentQuestionIndex + 1);
+        if (isEn) {
+          if (state.currentQuestionIndex > 0) goToQuestion(state.currentQuestionIndex - 1);
+        } else {
+          if (state.currentQuestionIndex < state.questions.length - 1) goToQuestion(state.currentQuestionIndex + 1);
         }
       }
     });
